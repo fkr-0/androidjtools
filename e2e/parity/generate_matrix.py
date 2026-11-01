@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 STORIES_PATH = ROOT / "docs" / "user-stories.yml"
 OUTPUT_PATH = ROOT / "docs" / "parity" / "parity.json"
 TASK_ID = "ANDROIDJTOOLS-WAVE5-PARITY-E2E-20260915"
-OBSERVED_AT = "2026-09-29T04:25:00Z"
+OBSERVED_AT = "2026-11-01T19:28:00Z"
 
 STORY_RE = re.compile(
     r"^\s*-\s*\{id:\s*(US-\d+),\s*epic:\s*([^,]+),.*?verify:\s*([^}]+)\}\s*$"
@@ -623,18 +623,25 @@ EVIDENCE = {
     ),
     "performance-device-gate": evidence(
         tier="emulator_or_real_device",
-        status="blocked",
-        environment="android-device",
-        command="python3 e2e/ui/run_ui_e2e.py --require-device",
+        status="pass",
+        environment="github-actions-api35-emulator; software-rendered x86_64; perfBudgetScale=7",
+        command="bash e2e/parity/run_ci_emulator.sh",
         refs=[
             "app/src/androidTest/java/dev/androidjtools/performance/PerformanceRegressionTest.kt",
             "e2e/ui/run_ui_e2e.py",
+            ".github/workflows/android-e2e-conformance.yml",
+            "artifacts/e2e/performance-api35-40059341069.json",
+            "artifacts/e2e/performance-api35-40059341069-verification.json",
         ],
         result=(
-            "A reproducible Android instrumentation regression tier now compiles: it measures 10,000-track "
-            "initial/search latency and Window FrameMetrics during waveform gestures with explicit fail-closed "
-            "thresholds, then emits device JSON. The SDK adb probe resolved /opt/android-sdk/platform-tools/adb "
-            "but found no compatible minSdk 28+ Android target, so no timing result is claimed."
+            "GitHub Actions Android E2E Conformance run 40059341069 succeeded on API-35 at "
+            "befa56e51b3f805c2df97cba02eb5938981b61a3. Instrumentation JSON schema "
+            "androidjtools.device-performance-evidence/v1 validates as pass: 10,000 tracks "
+            "initial settle 378.243622 ms (budget 3000), search p95 398.179487 ms (budget 1500), "
+            "waveform gesture FrameMetrics p95 135.459695 ms (CI-scaled budget 525; scale=7), "
+            "27 measured frames and slow-frame ratio 0 (budget 0.25). "
+            "This is emulator regression evidence, not physical-device timing; frame p50/p99 "
+            "are not emitted by the existing test and cannot be reconstructed."
         ),
     ),
     "resilience-host-integration": evidence(
@@ -824,8 +831,8 @@ assign(story_ids(163), "pass", ["debug-harness-release-exclusion"])
 # EPIC-17 accessibility/performance
 assign(story_ids(170), "blocked", ["androidtest-compile", "a11y-shell-device", "a11y-library-device", "cues-device", "loops-device"], "TalkBack-oriented semantics assertions compile across primary surfaces, but no compatible minSdk 28+ Android target is available to execute traversal/semantics behavior.")
 assign(story_ids(171), "blocked", ["androidtest-compile", "scaled-font-device"], "The 2x font-scale test now requires essential navigation/search actions to remain displayed and compiles, but cannot execute without a compatible minSdk 28+ Android target.")
-assign(story_ids(172), "partial", ["performance-10k-unit", "androidtest-compile", "performance-device-gate"], "10,000-track deterministic host logic passes and a thresholded device interaction gate is implemented/compiled, but no device timing has been observed.")
-assign(story_ids(173), "blocked", ["androidtest-compile", "performance-device-gate"], "A thresholded FrameMetrics waveform gesture gate is implemented and compiles, but no compatible minSdk 28+ Android target exists to produce frame-time evidence.")
+assign(story_ids(172), "pass", ["performance-10k-unit", "androidtest-compile", "performance-device-gate"])
+assign(story_ids(173), "pass", ["androidtest-compile", "performance-device-gate"])
 
 # EPIC-18 parity acceptance itself
 assign(story_ids(180), "pass", ["parity-validator"])
@@ -916,11 +923,11 @@ def main() -> int:
         "environment": {
             "host_java": "17 (explicit /usr/lib/jvm/java-17-openjdk; system default 26.0.2.1 is incompatible with this Gradle/Kotlin toolchain)",
             "gradle_user_home": "$PWD/.gradle-local (repository-local isolated writable cache for the fresh integrated gate)",
-            "android_device": "blocked for app instrumentation: SDK adb sees one GT-I8190/API 22 target in device state, below app minSdk 28. No compatible Android target is available.",
+            "android_device": "Local host has no minSdk 28+ adb target; API-35 hosted emulator instrumentation passed for performance only. Physical-device-required stories remain blocked.",
             "real_sample_lib": "/home/user/code/sample-lab/third_party/sample-lib",
             "real_sample_lib_sync": "qualified: /v1/sync/hello, /v1/sync/pair, /v1/sync/pull, /v1/sync/push and receipt routes present",
             "real_sample_lib_playlist_authority": "qualified: canonical playlist identity/order tests pass",
-            "hosted_ci": "latest recorded API-35 run 35383205247 failed at the historical debug-harness release-path mismatch; current local release exclusion verifier passes",
+            "hosted_ci": "Android E2E Conformance/API-35 run 40059341069 succeeded at befa56e51b3f805c2df97cba02eb5938981b61a3 and exported validated device-performance JSON (CI budget scale=7); no physical-device claim",
         },
         "status_counts": status_counts,
         "evidence": EVIDENCE,
