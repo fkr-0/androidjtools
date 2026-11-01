@@ -1,0 +1,98 @@
+{
+  "schema": "androidjtools.media-session-bluetooth-evidence/v1",
+  "task_id": "ANDROIDJTOOLS-03-MEDIASESSION-BLUETOOTH-20261101-089C1E",
+  "observed_at": "2026-11-01T19:22:01Z",
+  "qualification": "blocked",
+  "gate": "no_adb_connected_physical_android_device",
+  "scope": "evidence_only",
+  "application": {
+    "version_name": "0.2.0-rc.2",
+    "version_code": 6,
+    "application_id": "dev.androidjtools",
+    "min_sdk": 28,
+    "apk_path": "app/build/outputs/apk/release/app-release.apk",
+    "apk_sha256": "110a8a958aedf0bc513d0384a85865127fd69f6c9935e560fa9fb350e3b0d369",
+    "installed": false,
+    "installation_status": "not_run_no_device"
+  },
+  "physical_android_device": {
+    "model": null,
+    "android_version": null,
+    "api_level": null,
+    "adb_serial": null,
+    "adb_binary": "/opt/android-sdk/platform-tools/adb",
+    "adb_connected_count": 0,
+    "discovery_command": "/opt/android-sdk/platform-tools/adb devices -l",
+    "discovery_output": "List of devices attached\n",
+    "status": "unavailable"
+  },
+  "bluetooth": {
+    "host_controller_present": true,
+    "host_paired_accessory_models_observed": [
+      "Sony WH-1000XM4",
+      "Bose QC45",
+      "JBL Flip 2"
+    ],
+    "android_a2dp_accessory_model": null,
+    "android_a2dp_pairing": "not_run_no_device",
+    "android_a2dp_route": "not_run_no_device",
+    "avrcp_key_event_log": null
+  },
+  "playback": {
+    "source": null,
+    "track_id": null,
+    "track_title": null,
+    "queue_length": null,
+    "playback_started": false,
+    "status": "not_run_no_device"
+  },
+  "checks": {
+    "lock_screen": {
+      "play": "not_run",
+      "pause": "not_run",
+      "next": "not_run",
+      "previous": "not_run",
+      "seek_bar": "not_run",
+      "artwork": "not_run",
+      "track_title": "not_run"
+    },
+    "notification": {
+      "visible": "not_run",
+      "transport_controls": "not_run",
+      "dismiss_behavior": "not_run"
+    },
+    "bluetooth_avrcp": {
+      "play": "not_run",
+      "pause": "not_run",
+      "next": "not_run",
+      "previous": "not_run"
+    }
+  },
+  "capture": {
+    "lock_screen_screenshots": [],
+    "notification_screenshots": [],
+    "screen_recordings": [],
+    "avrcp_logs": [],
+    "logcat_path": null
+  },
+  "parity": {
+    "stories": {
+      "US-150": "blocked",
+      "US-151": "blocked"
+    },
+    "ledger_path": "docs/parity/parity.json",
+    "ledger_updated": false,
+    "pass_claim": false
+  },
+  "blocking_reason": "No Android device appears in ADB device list; installation, MediaSession controls, media notification and Bluetooth A2DP/AVRCP cannot be tested. Host-paired Bluetooth accessories are not Android-device transport evidence.",
+  "rerun_requirements": [
+    "Connect and authorize a physical Android phone/tablet with API level >= 28 via ADB.",
+    "Install the exact v0.2.0-rc.2 APK and confirm its package version on device.",
+    "Play media with a queue of at least two tracks, capture lock-screen and notification controls including seek/artwork/metadata and dismiss behavior.",
+    "Pair a supported A2DP/AVRCP headset or speaker with the Android device, capture media key delivery and resulting queue/playback state.",
+    "Attach genuine screenshots/recordings and redacted event logs, then update US-150 and US-151 to pass only after verifying all acceptance criteria."
+  ],
+  "host_diagnostics": {
+    "system_adb": "/usr/bin/adb fails: undefined symbol libusb_get_ssplus_usb_device_capability_descriptor; SDK adb succeeds but detects no devices"
+  }
+}
