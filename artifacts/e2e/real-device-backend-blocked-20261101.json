@@ -1,0 +1,108 @@
+{
+  "schema": "androidjtools.real-device-backend-attempt/v1",
+  "status": "blocked",
+  "observed_at": "2026-11-01T19:22:15Z",
+  "ocp_task": "ANDROIDJTOOLS-02-REAL-DEVICE-E2E-20261101-7CE77B",
+  "dispatch_attempt": "46fc48d5ae72441a9034013a497fa419",
+  "git_revision": "befa56e51b3f805c2df97cba02eb5938981b61a3",
+  "release": {
+    "tag": "v0.2.0-rc.2",
+    "asset": "androidjtools-v0.2.0-rc.2.apk",
+    "asset_size_bytes": 50973796,
+    "github_release_verified": true,
+    "apk_downloaded": false,
+    "apk_installed": false
+  },
+  "android": {
+    "adb_binary": "/opt/android-sdk/platform-tools/adb",
+    "adb_version": "35.0.1-11580240",
+    "adb_probe_exit_code": 0,
+    "attached_devices": [],
+    "compatible_physical_device_present": false,
+    "transport": "SampleLibHttpTransport",
+    "transport_exercised": false
+  },
+  "backend": {
+    "kind": "real-sample-lib",
+    "sample_lib_root": "/home/user/code/sample-lab/third_party/sample-lib",
+    "qualification": "passed",
+    "server_launched_for_e2e": false,
+    "server_url": null,
+    "production_sync_routes": [
+      "/v1/sync/hello",
+      "/v1/sync/pair",
+      "/v1/sync/pull",
+      "/v1/sync/push",
+      "/v1/sync/receipts/{mutation_id}",
+      "/v1/sync/media/{asset_file_id}"
+    ],
+    "playlist_identity_and_order_qualified": true
+  },
+  "round_trip": {
+    "pair": "not_run",
+    "hello": "not_run",
+    "pull": "not_run",
+    "push": "not_run",
+    "receipt": "not_run",
+    "reconnect": "not_run"
+  },
+  "verification": {
+    "S1": {
+      "status": "not_run",
+      "reason": "no_attached_android_device"
+    },
+    "S2": {
+      "status": "not_run",
+      "reason": "no_attached_android_device"
+    },
+    "S3": {
+      "status": "not_run",
+      "reason": "no_attached_android_device"
+    },
+    "S4": {
+      "status": "not_run",
+      "reason": "no_attached_android_device"
+    },
+    "S5": {
+      "status": "not_run",
+      "reason": "no_attached_android_device"
+    }
+  },
+  "device_serial": null,
+  "api_level": null,
+  "pair_token_hash": null,
+  "hello_capabilities": null,
+  "pull_count": null,
+  "push_receipt": null,
+  "offline_download_sha256": null,
+  "core_e2e": {
+    "command": "python3 e2e/parity/run_core_e2e.py --require-real",
+    "exit_code": 3,
+    "real_core_e2e": "blocked",
+    "blockers": [
+      "no_attached_android_device",
+      "android_real_backend_evidence_missing"
+    ]
+  },
+  "parity": {
+    "command": "python3 e2e/parity/validate_matrix.py",
+    "exit_code": 0,
+    "qualified": false,
+    "story_status": {
+      "US-120": "blocked",
+      "US-121": "blocked",
+      "US-122": "blocked",
+      "US-123": "blocked",
+      "US-130": "blocked",
+      "US-131": "blocked",
+      "US-132": "blocked",
+      "US-181": "blocked"
+    },
+    "ledger_changed": false
+  },
+  "canonical_evidence": {
+    "expected_path": "artifacts/e2e/real-device-backend.json",
+    "written": false,
+    "reason": "Proof cannot be issued without actual compatible Android hardware running the release APK and observed authenticated SampleLibHttpTransport operations."
+  }
+}
