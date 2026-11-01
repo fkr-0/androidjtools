@@ -4,6 +4,13 @@ All notable changes to Android DJ Tools are documented here.
 
 ## Unreleased
 
+### Packaging hardening (EPIC-19)
+
+- Preserve SQLite v1 cached entities and cursor metadata on reopen. Unknown or newer schema versions now fail closed without deleting cached records; forward-only, transactional migrations and rollback tests provide a foundation for future schema upgrades.
+- Disable optional nonreproducible AGP dependency metadata in signed APK blocks. Identical signed release APK SHA-256 verified across two clean builds with the same signing inputs.
+- Retain fail-closed SHA-256 reproducibility verification for debug and release; debug D8 synthetic-lambda fingerprints still vary across clean builds (documented blocker).
+- Derive protocol compatibility notes from canonical sync contracts and the Android client's supported versions for GitHub Release artifacts.
+
 ## 0.2.0-rc.2 - 2026-10-23
 
 Sync protocol compatibility: contract v1; Android client supports v1 (highest mutually supported version; no silent downgrade).

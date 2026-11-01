@@ -8,7 +8,6 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -123,7 +122,7 @@ class LibraryCacheTest {
     }
 
     @Test
-    fun staleSchemaVersionDropsOldRowsOnOpen() {
+    fun unsupportedSchemaVersionFailsClosedWithoutDeletingCachedRows() {
         db.transaction { conn ->
             conn.execute("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT)")
             conn.execute("INSERT INTO meta (key, value) VALUES ('schema_version', '0')")
@@ -134,8 +133,18 @@ class LibraryCacheTest {
             conn.execute("INSERT INTO entities VALUES ('asset', 'old', 'r', 's', '{}')")
         }
         val cache = SqlLibraryCache(db)
-        assertTrue(cache.entities("asset").isEmpty())
-        assertNull(cache.meta().cursor)
+        val error = org.junit.Assert.assertThrows(IllegalStateException::class.java) {
+            cache.entities("asset")
+        }
+        assertTrue(error.message.orEmpty().contains("Unsupported"))
+        assertEquals(
+            listOf("old"),
+            db.transaction { conn -> conn.query("SELECT entity_id FROM entities") { it.string(0) } },
+        )
+        assertEquals(
+            listOf("0"),
+            db.transaction { conn -> conn.query("SELECT value FROM meta WHERE key = 'schema_version'") { it.string(0) } },
+        )
     }
 
     @Test

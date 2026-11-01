@@ -58,18 +58,7 @@ class SqlLibraryCache(private val db: SqlDatabase) : LibraryCache {
         synchronized(schemaLock) {
             if (schemaReady) return
             db.transaction { conn ->
-                conn.execute("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT)")
-                val stored = conn.query("SELECT value FROM meta WHERE key = ?", KEY_SCHEMA) { it.string(0) }.firstOrNull()
-                if (stored != SCHEMA_VERSION) {
-                    conn.execute("DROP TABLE IF EXISTS entities")
-                    conn.execute("DELETE FROM meta")
-                    conn.execute("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)", KEY_SCHEMA, SCHEMA_VERSION)
-                }
-                conn.execute(
-                    "CREATE TABLE IF NOT EXISTS entities (" +
-                        "entity_type TEXT NOT NULL, entity_id TEXT NOT NULL, revision TEXT NOT NULL, " +
-                        "schema_id TEXT NOT NULL, value_json TEXT NOT NULL, PRIMARY KEY (entity_type, entity_id))",
-                )
+                SqlCacheSchemaManager().ensure(conn)
             }
             schemaReady = true
         }
@@ -141,7 +130,7 @@ class SqlLibraryCache(private val db: SqlDatabase) : LibraryCache {
         ensureSchema()
         db.transaction { conn ->
             conn.execute("DELETE FROM entities")
-            conn.execute("DELETE FROM meta WHERE key <> ?", KEY_SCHEMA)
+            conn.execute("DELETE FROM meta WHERE key <> ?", SqlCacheSchemaManager.SCHEMA_KEY)
         }
         version.update { it + 1 }
     }
@@ -155,8 +144,6 @@ class SqlLibraryCache(private val db: SqlDatabase) : LibraryCache {
     }
 
     private companion object {
-        const val SCHEMA_VERSION = "1"
-        const val KEY_SCHEMA = "schema_version"
         const val KEY_CURSOR = "cursor"
         const val KEY_GENERATION = "authority_generation"
         const val KEY_SERVER = "server_id"
