@@ -1,0 +1,60 @@
+{
+  "schema": "androidjtools.performance-evidence-verification/v1",
+  "source": {
+    "type": "github-actions-artifact",
+    "repository": "fkr-0/androidjtools",
+    "run_id": 40059341069,
+    "run_url": "https://github.com/fkr-0/androidjtools/actions/runs/40059341069",
+    "run_head_sha": "befa56e51b3f805c2df97cba02eb5938981b61a3",
+    "artifact_name": "androidjtools-api35-e2e-conformance",
+    "artifact_id": 12546559012,
+    "evidence_path": "artifacts/e2e/performance-api35-40059341069.json",
+    "evidence_sha256": "3219b0231857954a4d9a56449ed9b79470540d8f9af37786a3b8db5788663955"
+  },
+  "checks": {
+    "runner_outer_schema": true,
+    "runner_app_id": true,
+    "runner_outer_pass": true,
+    "runner_device_status": true,
+    "runner_nested_schema": true,
+    "runner_library_pass": true,
+    "runner_waveform_pass": true,
+    "api_35": true,
+    "track_count_10000": true,
+    "initial_ms_numeric": true,
+    "search_ms_numeric": true,
+    "search_samples_valid": true,
+    "frame_p95_numeric": true,
+    "frame_count_numeric": true,
+    "gesture_count_12": true,
+    "budget_scale_recorded": true,
+    "initial_under_budget": true,
+    "search_under_budget": true,
+    "waveform_under_budget": true,
+    "slow_frame_ratio_under_budget": true,
+    "missing_p50_and_p99_not_fabricated": true
+  },
+  "status": "pass",
+  "metrics": {
+    "initial_settle_ms": 378.243622,
+    "search_samples_ms": [
+      398.179487,
+      233.22535,
+      207.694937,
+      265.594999,
+      106.63304
+    ],
+    "search_p95_ms": 398.179487,
+    "frame_p95_ms": 135.459695,
+    "frame_samples": 27,
+    "budget_scale": 7,
+    "slow_frame_ratio": 0,
+    "frame_p50_ms": null,
+    "frame_p99_ms": null
+  },
+  "limitations": [
+    "API-35 software-rendered hosted emulator, not a physical Android device",
+    "Existing instrumentation exports waveform frame p95 and counts, not p50/p99 or individual frame values; missing percentiles cannot be recovered"
+  ],
+  "evidence_origin": "CI workflow on 2026-10-24 at same SHA as checkout; validated against e2e/ui/run_ui_e2e.py criteria plus stronger numeric/budget checks"
+}

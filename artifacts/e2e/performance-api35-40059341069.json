@@ -1,0 +1,50 @@
+{
+  "application_id": "dev.androidjtools.debug",
+  "devices": [
+    {
+      "evidence": {
+        "device": {
+          "api": 35,
+          "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys",
+          "manufacturer": "Google",
+          "model": "sdk_gphone64_x86_64"
+        },
+        "library": {
+          "initial_settle_ms": 378.243622,
+          "search_p95_ms": 398.179487,
+          "search_samples_ms": [
+            398.179487,
+            233.22535,
+            207.694937,
+            265.594999,
+            106.63304
+          ],
+          "status": "pass",
+          "threshold_initial_settle_ms": 3000,
+          "threshold_search_p95_ms": 1500,
+          "track_count": 10000
+        },
+        "schema": "androidjtools.epic17-performance/v1",
+        "tier": "android-instrumentation-regression-gate",
+        "waveform": {
+          "budget_scale": 7,
+          "frame_p95_ms": 135.459695,
+          "frame_samples": 27,
+          "gesture_count": 12,
+          "raw_frame_samples": 37,
+          "slow_frame_ratio": 0,
+          "slow_frame_threshold_ms": 238,
+          "status": "pass",
+          "threshold_p95_ms": 525,
+          "threshold_slow_frame_ratio": 0.25,
+          "warmup_frames_discarded": 10
+        }
+      },
+      "exit_code": 0,
+      "serial": "emulator-5554",
+      "status": "pass"
+    }
+  ],
+  "schema": "androidjtools.device-performance-evidence/v1",
+  "status": "pass"
+}
