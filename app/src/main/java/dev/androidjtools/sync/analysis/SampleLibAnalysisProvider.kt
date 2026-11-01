@@ -113,6 +113,9 @@ class SampleLibAnalysisProvider(
         (acceptAvailability.value as? EditAvailability.Unavailable)?.let { return AnalysisActionResult.Refused(it.reason) }
         val library = projection.value
         val record = find(library, suggestionId) ?: return AnalysisActionResult.Refused("This suggestion is no longer there.")
+        if (record.kind == SuggestionWireKind.STEM) {
+            return AnalysisActionResult.Refused("Stem suggestions are for review; no stem acceptance operation is available.")
+        }
         if (record.kind == SuggestionWireKind.CUE_CANDIDATES) {
             return AnalysisActionResult.Refused("Cue points are added as cues, not accepted.")
         }
@@ -216,6 +219,7 @@ class SampleLibAnalysisProvider(
             is SuggestionData.Key -> SuggestionKind.KEY to SuggestionPayload.Key(data.label)
             is SuggestionData.BeatGrid -> SuggestionKind.BEAT_GRID to SuggestionPayload.Grid(data.bpm, data.firstBeatMs, data.beatTimesMs.size)
             is SuggestionData.CueCandidates -> SuggestionKind.CUE to SuggestionPayload.CuePoints(data.pointsMs)
+            is SuggestionData.Stem -> SuggestionKind.STEM to SuggestionPayload.Stem(data.name, data.mediaRef)
         }
         // "Accepted" is only ever read off the pulled library: the track already carries what the suggestion proposes.
         val matches = record.intervalId == null && when (val data = record.data) {
@@ -223,13 +227,18 @@ class SampleLibAnalysisProvider(
             is SuggestionData.BeatGrid -> trackBpm != null && abs(trackBpm - data.bpm) < 0.005
             is SuggestionData.Key -> trackKey != null && trackKey.equals(data.label, ignoreCase = true)
             is SuggestionData.CueCandidates -> false
+            is SuggestionData.Stem -> false
         }
         return AnalysisSuggestion(
             id = record.id,
             trackId = record.assetId,
             kind = kind,
             payload = payload,
-            source = IntelligenceSource(service = record.tool, version = record.toolVersion),
+            source = IntelligenceSource(
+                service = record.tool,
+                model = (record.data as? SuggestionData.Stem)?.sourceModel,
+                version = record.toolVersion,
+            ),
             confidence = record.confidence,
             generatedAt = record.createdAt ?: Instant.EPOCH,
             decision = if (matches) SuggestionDecision.ACCEPTED else SuggestionDecision.PROPOSED,
@@ -242,6 +251,7 @@ class SampleLibAnalysisProvider(
         Triple("key", "Musical key analysis", setOf(SuggestionKind.KEY)),
         Triple("beat_grid", "Beat grid", setOf(SuggestionKind.BEAT_GRID)),
         Triple("cue_candidates", "Cue point candidates", setOf(SuggestionKind.CUE)),
+        Triple("stem", "Stem separation", setOf(SuggestionKind.STEM)),
     ).map { (wire, name, kinds) ->
         val available = caps != null && wire in caps.analysis
         AnalysisCapability(

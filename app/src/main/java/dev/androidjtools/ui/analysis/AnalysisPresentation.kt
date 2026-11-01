@@ -181,7 +181,7 @@ sealed interface AnalysisUiAction {
 }
 
 fun CandidateUi.acceptanceIntent(offline: Boolean, chosenBpm: Double? = null): AnalysisMutationIntent? {
-    if (reviewState != CandidateReviewState.PROPOSED || stale) return null
+    if (reviewState != CandidateReviewState.PROPOSED || stale || kind == SuggestionKind.STEM) return null
     if (acceptance?.onlyDismiss == true) return null
     return AnalysisMutationIntent(
         suggestionId = id,
@@ -370,7 +370,10 @@ private fun SuggestionPayload.render(): RenderedPayload = when (this) {
     is SuggestionPayload.Key -> RenderedPayload(value)
     is SuggestionPayload.Point -> RenderedPayload(label ?: role, "${role} · ${formatTime(positionMs)}", positionMs)
     is SuggestionPayload.Range -> RenderedPayload(label ?: role, "${role} · ${formatTime(startMs)}–${formatTime(endMs)}", startMs, endMs)
-    is SuggestionPayload.Stem -> RenderedPayload("${stem.replaceFirstChar { it.uppercase() }} stem", "Registered derived media")
+    is SuggestionPayload.Stem -> RenderedPayload(
+        "${stem.replaceFirstChar { it.uppercase() }} stem",
+        if (mediaRef == null) "Derived stem suggestion" else "Registered derived media",
+    )
     is SuggestionPayload.Transcript -> RenderedPayload("“$text”", listOfNotNull(language, formatTime(positionMs)).joinToString(" · "), positionMs)
     is SuggestionPayload.Related -> RenderedPayload(trackId, dimensions.joinToString(" · "))
     is SuggestionPayload.Warning -> RenderedPayload(message, "$code · $severity")

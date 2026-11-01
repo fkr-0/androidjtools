@@ -313,6 +313,7 @@ fun CandidateCard(
                     val onlyDismiss = candidate.acceptance?.onlyDismiss == true
                     when {
                         onlyDismiss -> Unit
+                        candidate.kind == dev.androidjtools.core.model.SuggestionKind.STEM -> Unit
                         candidate.stale -> OutlinedButton(
                             onClick = { onAction(AnalysisUiAction.Refresh(candidate.trackId)) },
                             modifier = Modifier.testTag("refresh-stale-${candidate.id}"),
@@ -334,7 +335,9 @@ fun CandidateCard(
                         modifier = Modifier.testTag("reject-${candidate.id}"),
                     ) { Text("Dismiss") }
                 }
-                if (!acceptanceEnabled && candidate.cuePointsMs.isEmpty()) {
+                if (candidate.kind == dev.androidjtools.core.model.SuggestionKind.STEM) {
+                    Text("Stem results are for review only; there is no server acceptance action.", style = MaterialTheme.typography.labelSmall)
+                } else if (!acceptanceEnabled && candidate.cuePointsMs.isEmpty()) {
                     Text(acceptDisabledReason ?: "Accepting is not available right now.", style = MaterialTheme.typography.labelSmall)
                 }
             }

@@ -51,6 +51,26 @@ class SampleLibAnalysisProviderTest {
         }
     }
 
+    @Test
+    fun stemIsProjectedWithSourceAndCannotQueueAnUnspecifiedServerMutation() = runTest(UnconfinedTestDispatcher()) {
+        val stem = suggestion(
+            "run-1:stem:a1", "stem",
+            """{"stem":"drums","source_model":"htdemucs"}""",
+            confidence = "null", tool = "demucs",
+        )
+        val f = fixture(library = library(suggestions = listOf(stem)), capabilities = caps(analysis = setOf("stem")))
+        val actual = f.byKind(SuggestionKind.STEM)
+        assertEquals(SuggestionPayload.Stem("drums"), actual.payload)
+        assertEquals("a1", actual.trackId)
+        assertEquals("demucs", actual.source.service)
+        assertEquals("htdemucs", actual.source.model)
+        assertNull(actual.confidence)
+        assertTrue(f.provider.capabilities.value.single { it.id == "analysis.stem" }.available)
+
+        assertTrue(f.provider.acceptSuggestion(stem.entityId) is AnalysisActionResult.Refused)
+        assertTrue(f.journal.all().isEmpty())
+    }
+
     private val acceptOp = "analysis_suggestion.accept"
     private val kinds = setOf("tempo", "key", "beat_grid", "cue_candidates")
 
@@ -69,9 +89,10 @@ class SampleLibAnalysisProviderTest {
         intervalId: String? = null,
         confidence: String = "0.8",
         createdAt: String = "2026-10-01T10:00:00Z",
+        tool: String = "mir.essentia_lowlevel",
     ) = CachedEntity(
         "analysis_suggestion", id, revision, ANALYSIS_SUGGESTION_SCHEMA,
-        """{"id":"$id","kind":"$kind","asset_id":"$assetId","interval_id":${intervalId?.let { "\"$it\"" } ?: "null"},"analysis_run_id":"run-1","tool":"mir.essentia_lowlevel","tool_version":"2.1","created_at":"$createdAt","confidence":$confidence,"data":$data}""",
+        """{"id":"$id","kind":"$kind","asset_id":"$assetId","interval_id":${intervalId?.let { "\"$it\"" } ?: "null"},"analysis_run_id":"run-1","tool":"$tool","tool_version":"2.1","created_at":"$createdAt","confidence":$confidence,"data":$data}""",
     )
 
     private val tempo = suggestion("run-1:tempo:a1", "tempo", """{"bpm":120.0,"alternatives":[60.0,240.0]}""")

@@ -9,6 +9,7 @@ import dev.androidjtools.core.model.SyncState
 import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -65,7 +66,13 @@ class AnalysisCoverageE2ETest {
 
         required.forEach { kind ->
             val candidate = state.candidateGroups.single { it.kind == kind }.candidates.single()
-            assertNotNull("$kind must remain explicitly reviewable", candidate.acceptanceIntent(false))
+            if (kind == SuggestionKind.STEM) {
+                // Stem proposals are visible but no server acceptance mutation was negotiated.
+                assertNull(candidate.acceptanceIntent(false))
+                assertEquals("Drums stem", candidate.value)
+            } else {
+                assertNotNull("$kind must remain explicitly reviewable", candidate.acceptanceIntent(false))
+            }
         }
         assertEquals(7, suggestions.size)
         assertTrue(suggestions.all { it.decision.name == "PROPOSED" })

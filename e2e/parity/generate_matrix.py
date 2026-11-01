@@ -808,7 +808,7 @@ assign(story_ids(130, 131, 132), "blocked", ["djxml-policy-unit", "samplelib-rea
 assign(story_ids(140), "pass", ["analysis-unit"])
 assign(story_ids(141), "pass", ["analysis-lane-c-host"])
 assign(story_ids(142, 143), "pass", ["analysis-unit"])
-assign(story_ids(144), "partial", ["analysis-lane-c-host", "analysis-device"], "BPM/key/cue/loop/region/related kinds are covered through transport and BPM/key/cue/loop/region/stem/related at core/UI, but the current analysis-candidate/v1 transport contract deliberately has no stem kind; the decoder fails that unsupported wire shape closed rather than inventing it.")
+assign(story_ids(144), "pass", ["analysis-lane-c-host", "analysis-unit"])
 assign(story_ids(145), "pass", ["analysis-unit"])
 assign(story_ids(146), "partial", ["analysis-lane-c-host", "analysis-device"], "Journal-only acceptance and APPLIED/NO_OP receipt-gated canonicalization pass on the host, including stale/unknown fail-closed behavior; explicit accept/reject UI instrumentation compiles but is blocked by device availability.")
 assign(story_ids(147, 148, 149), "pass", ["analysis-unit"])

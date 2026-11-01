@@ -131,7 +131,8 @@ sealed interface SuggestionPayload {
     data class Key(val value: String) : SuggestionPayload
     data class Point(val positionMs: Long, val role: String, val label: String? = null) : SuggestionPayload
     data class Range(val startMs: Long, val endMs: Long, val role: String, val label: String? = null) : SuggestionPayload
-    data class Stem(val stem: String, val mediaRef: String) : SuggestionPayload
+    /** A stem proposal may precede registration of a derived media resource. Never fabricate its reference. */
+    data class Stem(val stem: String, val mediaRef: String? = null) : SuggestionPayload
     data class Transcript(val positionMs: Long, val text: String, val language: String? = null) : SuggestionPayload
     data class Related(val trackId: String, val dimensions: List<String>) : SuggestionPayload
     data class Warning(val code: String, val message: String, val severity: String) : SuggestionPayload

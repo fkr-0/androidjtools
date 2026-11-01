@@ -21,6 +21,7 @@ enum class SuggestionWireKind(val wire: String) {
     KEY("key"),
     BEAT_GRID("beat_grid"),
     CUE_CANDIDATES("cue_candidates"),
+    STEM("stem"),
     ;
 
     companion object {
@@ -34,6 +35,8 @@ sealed interface SuggestionData {
     data class Key(val label: String, val root: String?, val mode: String?) : SuggestionData
     data class BeatGrid(val bpm: Double, val firstBeatMs: Long, val beatTimesMs: List<Long>) : SuggestionData
     data class CueCandidates(val pointsMs: List<Long>) : SuggestionData
+    /** Parent track is [AnalysisSuggestionRecord.assetId]; a derived media ref is optional until registered. */
+    data class Stem(val name: String, val mediaRef: String?, val sourceModel: String?) : SuggestionData
 }
 
 /**
@@ -127,6 +130,13 @@ object AnalysisSuggestions {
         }
         SuggestionWireKind.CUE_CANDIDATES ->
             longs(data["points_ms"]).distinct().sorted().take(MAX_CUES).takeIf { it.isNotEmpty() }?.let(SuggestionData::CueCandidates)
+        SuggestionWireKind.STEM -> data.string("stem")?.trim()?.takeIf { it.isNotEmpty() }?.let { name ->
+            SuggestionData.Stem(
+                name = name,
+                mediaRef = data.string("media_ref")?.trim()?.takeIf { it.isNotEmpty() },
+                sourceModel = data.string("source_model")?.trim()?.takeIf { it.isNotEmpty() },
+            )
+        }
     }
 
     private fun validBpm(value: Double) = value.isFinite() && value > 0.0 && value <= MAX_BPM

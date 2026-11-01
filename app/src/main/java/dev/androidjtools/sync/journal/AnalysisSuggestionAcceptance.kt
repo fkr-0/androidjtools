@@ -29,7 +29,9 @@ class AnalysisSuggestionAcceptanceCoordinator(private val journal: DurableMutati
         bpm: Double?,
         createdAtEpochMillis: Long,
     ): JournalMutation {
-        require(record.kind != SuggestionWireKind.CUE_CANDIDATES) { "cue candidates are applied as cues, not accepted" }
+        require(record.kind in setOf(SuggestionWireKind.TEMPO, SuggestionWireKind.KEY, SuggestionWireKind.BEAT_GRID)) {
+            "only tempo, key and beat-grid suggestions have a supported acceptance operation"
+        }
         require(targetIntervalId.isNotBlank()) { "an accept needs the interval it applies to" }
         val choice = chosenAlternative(record, bpm)
         val mutationId = mutationIdFor(record, targetIntervalId, choice)

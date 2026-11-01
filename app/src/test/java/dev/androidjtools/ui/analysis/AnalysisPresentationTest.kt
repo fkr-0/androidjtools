@@ -11,6 +11,7 @@ import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -30,6 +31,22 @@ class AnalysisPresentationTest {
         assertTrue(tempo.competing)
         assertEquals(listOf("bpm-a", "bpm-b"), tempo.candidates.map { it.id })
         assertEquals("sample-intelligence · tempo-ensemble · v3 · pipeline 2026.09", tempo.candidates.first().provenance.label)
+    }
+
+    @Test
+    fun `suggest screen presents stem name and demucs source without enabling acceptance`() {
+        val suggestion = suggestion("stem-vocals", SuggestionKind.STEM, SuggestionPayload.Stem("vocals"), confidence = null)
+            .copy(source = IntelligenceSource("demucs", "htdemucs", "4"))
+        val state = present(listOf(suggestion))
+        val group = state.candidateGroups.single()
+        val candidate = group.candidates.single()
+        assertEquals(SuggestionKind.STEM, group.kind)
+        assertEquals("Stems", group.label)
+        assertEquals("Vocals stem", candidate.value)
+        assertEquals("Derived stem suggestion", candidate.detail)
+        assertEquals("demucs · htdemucs · v4", candidate.provenance.label)
+        assertNull(candidate.confidenceLabel)
+        assertNull(candidate.acceptanceIntent(state.offline))
     }
 
     @Test

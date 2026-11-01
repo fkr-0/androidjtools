@@ -46,8 +46,8 @@
   },
   "status_counts": {
     "blocked": 25,
-    "pass": 49,
-    "partial": 13
+    "pass": 50,
+    "partial": 12
   },
   "evidence": {
     "fixture-unit": {
@@ -1231,12 +1231,11 @@
       "id": "US-144",
       "epic": "EPIC-14-ANALYSIS-RELATED",
       "verify": "multi-kind candidate fixture test",
-      "status": "partial",
+      "status": "pass",
       "evidence": [
         "analysis-lane-c-host",
-        "analysis-device"
-      ],
-      "gap": "BPM/key/cue/loop/region/related kinds are covered through transport and BPM/key/cue/loop/region/stem/related at core/UI, but the current analysis-candidate/v1 transport contract deliberately has no stem kind; the decoder fails that unsupported wire shape closed rather than inventing it."
+        "analysis-unit"
+      ]
     },
     {
       "id": "US-145",
