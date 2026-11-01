@@ -168,6 +168,13 @@ jobs:
           )
           PY
 
+      - name: Generate protocol compatibility JSON and release body
+        if: steps.release.outputs.publish == 'true'
+        run: |
+          python3 scripts/release_protocol_note.py --check \
+            --json-out release-artifacts/protocol-compatibility.json \
+            --notes-out release-artifacts/release-notes.md
+
       - name: Publish immutable GitHub Release
         if: steps.release.outputs.publish == 'true'
         shell: bash
@@ -186,6 +193,7 @@ jobs:
             "release-artifacts/androidjtools-v${VERSION}.apk" \
             "release-artifacts/SHA256SUMS" \
             "release-artifacts/release-provenance.json" \
+            "release-artifacts/protocol-compatibility.json" \
             --verify-tag \
             --title "Android DJ Tools ${TAG}" \
-            --generate-notes
+            --notes-file release-artifacts/release-notes.md

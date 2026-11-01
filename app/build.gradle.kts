@@ -1,4 +1,11 @@
 import java.util.Properties
+import org.gradle.api.tasks.bundling.AbstractArchiveTask
+
+// Normalize intermediate archive metadata; final APK output is checked by clean double-build CI.
+tasks.withType<AbstractArchiveTask>().configureEach {
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
+}
 
 plugins {
     id("com.android.application")

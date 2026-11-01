@@ -56,6 +56,9 @@ jobs:
           python -m unittest discover -s test-server -p 'test_*.py' -v
           PYTHONPATH=test-server/samplelib python -m unittest discover -s test-server/samplelib -p 'test_*.py' -v
 
+      - name: Check release protocol compatibility against source
+        run: python3 scripts/release_protocol_note.py --check
+
       - name: Test release signature verifier
         env:
           PYTHONDONTWRITEBYTECODE: '1'
@@ -157,6 +160,23 @@ jobs:
             python3 scripts/verify_release_signature.py "$release_apk" --allow-debug
           fi
           sha256sum "$release_apk" "$debug_apk"
+
+      - name: Verify clean double-build APK reproducibility
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ github.ref_type == 'tag' && secrets.ANDROID_KEYSTORE_PASSWORD || '' }}
+          ANDROID_KEY_ALIAS: ${{ github.ref_type == 'tag' && secrets.ANDROID_KEY_ALIAS || '' }}
+          ANDROID_KEY_PASSWORD: ${{ github.ref_type == 'tag' && secrets.ANDROID_KEY_PASSWORD || '' }}
+          REQUIRE_RELEASE_SIGNING: ${{ github.ref_type == 'tag' && 'true' || 'false' }}
+        run: bash scripts/check_reproducible_apks.sh
+
+      - name: Preserve APK reproducibility evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: androidjtools-v${{ steps.app_version.outputs.version }}-reproducibility
+          path: app/build/reports/reproducible-apks.json
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Upload primary release APK
         uses: actions/upload-artifact@v4

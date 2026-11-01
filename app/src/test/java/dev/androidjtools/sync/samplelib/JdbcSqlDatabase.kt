@@ -5,9 +5,9 @@ import java.sql.DriverManager
 import java.sql.PreparedStatement
 import java.sql.ResultSet
 
-/** In-memory SQLite used only by JVM tests so the production SQL runs against a real engine. */
-class JdbcSqlDatabase : SqlDatabase, AutoCloseable {
-    private val connection: Connection = DriverManager.getConnection("jdbc:sqlite::memory:")
+/** Real SQLite for JVM tests; a file JDBC URL permits close/reopen upgrade qualification. */
+class JdbcSqlDatabase(jdbcUrl: String = "jdbc:sqlite::memory:") : SqlDatabase, AutoCloseable {
+    private val connection: Connection = DriverManager.getConnection(jdbcUrl)
 
     override fun <T> transaction(block: (SqlConnection) -> T): T = synchronized(this) {
         connection.autoCommit = false
