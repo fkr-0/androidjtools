@@ -1,6 +1,6 @@
 {
   "schema": "androidjtools.parity/v1",
-  "task_id": "ANDROIDJTOOLS-WAVE5-PARITY-E2E-20260915",
+  "task_id": "ANDROIDJTOOLS-01-PARITY-LEDGER-REFRESH-20261101-D7F283",
   "observed_at": "2026-11-01T19:28:00Z",
   "qualification": "not_qualified",
   "required_story_rule": "Every catalog story through EPIC-18 is required. EPIC-19 is excluded because it is downstream of EPIC-18.",
@@ -38,16 +38,16 @@
   "environment": {
     "host_java": "17 (explicit /usr/lib/jvm/java-17-openjdk; system default 26.0.2.1 is incompatible with this Gradle/Kotlin toolchain)",
     "gradle_user_home": "$PWD/.gradle-local (repository-local isolated writable cache for the fresh integrated gate)",
-    "android_device": "Local host has no minSdk 28+ adb target; API-35 hosted emulator instrumentation passed for performance only. Physical-device-required stories remain blocked.",
+    "android_device": "Local host has no minSdk 28+ adb target; GitHub Actions run 40059341069 passed 81/81 emulator-5554 API-35 instrumentation cases. Physical-device/backend gates remain separate.",
     "real_sample_lib": "/home/user/code/sample-lab/third_party/sample-lib",
     "real_sample_lib_sync": "qualified: /v1/sync/hello, /v1/sync/pair, /v1/sync/pull, /v1/sync/push and receipt routes present",
     "real_sample_lib_playlist_authority": "qualified: canonical playlist identity/order tests pass",
-    "hosted_ci": "Android E2E Conformance/API-35 run 40059341069 succeeded at befa56e51b3f805c2df97cba02eb5938981b61a3 and exported validated device-performance JSON (CI budget scale=7); no physical-device claim"
+    "hosted_ci": "runs 40059341069 (API-35 emulator, 81/81 instrumentation) and 40059348937 (full Android CI APK verification and screenshots) passed on befa56e; physical-device and real-backend evidence remains separate"
   },
   "status_counts": {
-    "blocked": 24,
-    "pass": 52,
-    "partial": 11
+    "pass": 73,
+    "partial": 4,
+    "blocked": 10
   },
   "evidence": {
     "fixture-unit": {
@@ -72,13 +72,15 @@
     },
     "library-device": {
       "tier": "emulator_or_real_device",
-      "status": "blocked",
-      "environment": "android-device",
+      "status": "pass",
+      "environment": "github-actions-api35-emulator",
       "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk GRADLE_USER_HOME=/tmp/androidjtools-gradle ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.androidjtools.ui.library.LibraryScreenTest",
       "test_refs": [
-        "app/src/androidTest/java/dev/androidjtools/ui/library/LibraryScreenTest.kt"
+        "app/src/androidTest/java/dev/androidjtools/ui/library/LibraryScreenTest.kt",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
-      "observed_result": "Not run: no compatible minSdk 28+ Android target is available; SDK adb sees one GT-I8190 at API 22, below app minSdk 28."
+      "observed_result": "GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: passing instrumentation class/case dev.androidjtools.ui.library.LibraryScreenTest; complete connected suite 81/81 passed with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
     },
     "playback-unit": {
       "tier": "fixture",
@@ -92,13 +94,15 @@
     },
     "player-device": {
       "tier": "emulator_or_real_device",
-      "status": "blocked",
-      "environment": "android-device",
+      "status": "pass",
+      "environment": "github-actions-api35-emulator",
       "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk GRADLE_USER_HOME=/tmp/androidjtools-gradle ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.androidjtools.ui.player.PlayerScreenTest",
       "test_refs": [
-        "app/src/androidTest/java/dev/androidjtools/ui/player/PlayerScreenTest.kt"
+        "app/src/androidTest/java/dev/androidjtools/ui/player/PlayerScreenTest.kt",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
-      "observed_result": "Not run: no compatible minSdk 28+ Android target is available; SDK adb sees one GT-I8190 at API 22, below app minSdk 28."
+      "observed_result": "GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: passing instrumentation class/case dev.androidjtools.ui.player.PlayerScreenTest; complete connected suite 81/81 passed with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
     },
     "waveform-unit": {
       "tier": "fixture",
@@ -112,13 +116,15 @@
     },
     "waveform-device": {
       "tier": "emulator_or_real_device",
-      "status": "blocked",
-      "environment": "android-device",
+      "status": "pass",
+      "environment": "github-actions-api35-emulator",
       "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk GRADLE_USER_HOME=/tmp/androidjtools-gradle ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.androidjtools.ui.waveform.WaveformScreenTest",
       "test_refs": [
-        "app/src/androidTest/java/dev/androidjtools/ui/waveform/WaveformScreenTest.kt"
+        "app/src/androidTest/java/dev/androidjtools/ui/waveform/WaveformScreenTest.kt",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
-      "observed_result": "Not run: no compatible minSdk 28+ Android target is available; SDK adb sees one GT-I8190 at API 22, below app minSdk 28."
+      "observed_result": "GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: passing instrumentation class/case dev.androidjtools.ui.waveform.WaveformScreenTest; complete connected suite 81/81 passed with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
     },
     "beatgrid-unit": {
       "tier": "fixture",
@@ -132,13 +138,15 @@
     },
     "beatgrid-device": {
       "tier": "emulator_or_real_device",
-      "status": "blocked",
-      "environment": "android-device",
+      "status": "pass",
+      "environment": "github-actions-api35-emulator",
       "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk GRADLE_USER_HOME=$PWD/.gradle-local ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.androidjtools.prep.beatgrid.BeatGridEditorTest",
       "test_refs": [
-        "app/src/androidTest/java/dev/androidjtools/prep/beatgrid/BeatGridEditorTest.kt"
+        "app/src/androidTest/java/dev/androidjtools/prep/beatgrid/BeatGridEditorTest.kt",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
-      "observed_result": "Instrumentation source compiles in the fresh host gate; execution remains blocked because no compatible minSdk 28+ Android target is available."
+      "observed_result": "GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: passing instrumentation class/case dev.androidjtools.prep.beatgrid.BeatGridEditorTest; complete connected suite 81/81 passed with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
     },
     "cues-unit": {
       "tier": "fixture",
@@ -153,13 +161,15 @@
     },
     "cues-device": {
       "tier": "emulator_or_real_device",
-      "status": "blocked",
-      "environment": "android-device",
+      "status": "pass",
+      "environment": "github-actions-api35-emulator",
       "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk GRADLE_USER_HOME=/tmp/androidjtools-gradle ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.androidjtools.prep.cues.CueEditorSemanticsTest",
       "test_refs": [
-        "app/src/androidTest/java/dev/androidjtools/prep/cues/CueEditorSemanticsTest.kt"
+        "app/src/androidTest/java/dev/androidjtools/prep/cues/CueEditorSemanticsTest.kt",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
-      "observed_result": "Not run: no compatible minSdk 28+ Android target is available; SDK adb sees one GT-I8190 at API 22, below app minSdk 28."
+      "observed_result": "GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: passing instrumentation class/case dev.androidjtools.prep.cues.CueEditorSemanticsTest; complete connected suite 81/81 passed with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
     },
     "loops-unit": {
       "tier": "fixture",
@@ -173,13 +183,15 @@
     },
     "loops-device": {
       "tier": "emulator_or_real_device",
-      "status": "blocked",
-      "environment": "android-device",
+      "status": "pass",
+      "environment": "github-actions-api35-emulator",
       "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk GRADLE_USER_HOME=/tmp/androidjtools-gradle ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.androidjtools.prep.loops.LoopEditorSemanticsTest",
       "test_refs": [
-        "app/src/androidTest/java/dev/androidjtools/prep/loops/LoopEditorSemanticsTest.kt"
+        "app/src/androidTest/java/dev/androidjtools/prep/loops/LoopEditorSemanticsTest.kt",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
-      "observed_result": "Not run: no compatible minSdk 28+ Android target is available; SDK adb sees one GT-I8190 at API 22, below app minSdk 28."
+      "observed_result": "GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: passing instrumentation class/case dev.androidjtools.prep.loops.LoopEditorSemanticsTest; complete connected suite 81/81 passed with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
     },
     "metadata-unit": {
       "tier": "fixture",
@@ -204,13 +216,15 @@
     },
     "metadata-quick-rating-device": {
       "tier": "emulator_or_real_device",
-      "status": "blocked",
-      "environment": "android-device",
+      "status": "pass",
+      "environment": "github-actions-api35-emulator",
       "command": "./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.androidjtools.ui.metadata.MetadataQuickRatingTest",
       "test_refs": [
-        "app/src/androidTest/java/dev/androidjtools/ui/metadata/MetadataQuickRatingTest.kt"
+        "app/src/androidTest/java/dev/androidjtools/ui/metadata/MetadataQuickRatingTest.kt",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
-      "observed_result": "One-tap five-star rating and namespaced-tag UI instrumentation exists and compiles; no compatible minSdk 28+ Android target is available, so it has not executed."
+      "observed_result": "GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: passing instrumentation class/case dev.androidjtools.ui.metadata.MetadataQuickRatingTest; complete connected suite 81/81 passed with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
     },
     "namespaced-tag-roundtrip": {
       "tier": "fake_backend",
@@ -235,13 +249,15 @@
     },
     "collections-device": {
       "tier": "emulator_or_real_device",
-      "status": "blocked",
-      "environment": "android-device",
+      "status": "pass",
+      "environment": "github-actions-api35-emulator",
       "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk GRADLE_USER_HOME=/tmp/androidjtools-gradle ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.androidjtools.ui.collections.CollectionsScreenTest",
       "test_refs": [
-        "app/src/androidTest/java/dev/androidjtools/ui/collections/CollectionsScreenTest.kt"
+        "app/src/androidTest/java/dev/androidjtools/ui/collections/CollectionsScreenTest.kt",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
-      "observed_result": "Not run: no compatible minSdk 28+ Android target is available; SDK adb sees one GT-I8190 at API 22, below app minSdk 28."
+      "observed_result": "GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: passing instrumentation class/case dev.androidjtools.ui.collections.CollectionsScreenTest; complete connected suite 81/81 passed with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
     },
     "offline-unit": {
       "tier": "fixture",
@@ -351,13 +367,15 @@
     },
     "analysis-device": {
       "tier": "emulator_or_real_device",
-      "status": "blocked",
-      "environment": "android-device",
+      "status": "pass",
+      "environment": "github-actions-api35-emulator",
       "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk GRADLE_USER_HOME=/tmp/androidjtools-gradle ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.androidjtools.ui.analysis.AnalysisAssistantContentTest",
       "test_refs": [
-        "app/src/androidTest/java/dev/androidjtools/ui/analysis/AnalysisAssistantContentTest.kt"
+        "app/src/androidTest/java/dev/androidjtools/ui/analysis/AnalysisAssistantContentTest.kt",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
-      "observed_result": "Not run: no compatible minSdk 28+ Android target is available; SDK adb sees one GT-I8190 at API 22, below app minSdk 28."
+      "observed_result": "GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: passing instrumentation class/case dev.androidjtools.ui.analysis.AnalysisAssistantContentTest; complete connected suite 81/81 passed with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
     },
     "audio-focus-unit": {
       "tier": "fixture",
@@ -382,28 +400,32 @@
     },
     "ui-host-device": {
       "tier": "emulator_or_real_device",
-      "status": "blocked",
-      "environment": "android-device",
+      "status": "pass",
+      "environment": "github-actions-api35-emulator",
       "command": "python3 e2e/ui/run_ui_e2e.py --require-device",
       "test_refs": [
         "e2e/ui/run_ui_e2e.py",
         "app/src/androidTest/java/dev/androidjtools/e2e/AppShellE2ETest.kt",
         "artifacts/e2e/conformance-20260929-r21-host.json",
         "artifacts/e2e/conformance-20260929-r21-emulator.json",
-        "artifacts/e2e/ui-e2e.json"
+        "artifacts/e2e/ui-e2e.json",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
-      "observed_result": "Fresh 2026-09-29 R21 host conformance passes ledger integrity, architecture, 39 backend/protocol tests, debug+release assembly, release isolation, unit tests, Android-test compilation and lint. The emulator profile then fails closed only at the required device gate: SDK adb sees one API-22 GT-I8190 in device state, with zero minSdk-28-compatible targets. Instrumentation remains blocked rather than promoted from compile coverage."
+      "observed_result": "GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: passing instrumentation class/case dev.androidjtools.e2e.AppShellE2ETest; complete connected suite 81/81 passed with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
     },
     "lane-a-visual-device": {
       "tier": "emulator_or_real_device",
-      "status": "blocked",
-      "environment": "android-device",
+      "status": "pass",
+      "environment": "github-actions-api35-emulator",
       "command": "./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.androidjtools.visual.LaneAVisualParityTest",
       "test_refs": [
         "app/src/androidTest/java/dev/androidjtools/visual/LaneAVisualParityTest.kt",
-        "app/src/androidTest/java/dev/androidjtools/ui/library/LibraryScreenTest.kt"
+        "app/src/androidTest/java/dev/androidjtools/ui/library/LibraryScreenTest.kt",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
-      "observed_result": "Lane A added device-rendered PNG evidence for US-011 and US-040/043 plus semantic assertions for artwork/compact metadata. The complete Android-test source set compiles, but no compatible minSdk 28+ Android target means these visual assertions have not executed."
+      "observed_result": "GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: passing instrumentation class/case dev.androidjtools.visual.LaneAVisualParityTest; complete connected suite 81/81 passed with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
     },
     "androidtest-compile": {
       "tier": "host_compile",
@@ -429,23 +451,27 @@
     },
     "debug-harness-device": {
       "tier": "emulator_or_real_device",
-      "status": "blocked",
-      "environment": "android-device",
+      "status": "pass",
+      "environment": "github-actions-api35-emulator",
       "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk GRADLE_USER_HOME=$PWD/.gradle-local ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.androidjtools.debug.DebugHarnessActivityTest",
       "test_refs": [
-        "app/src/androidTest/java/dev/androidjtools/debug/DebugHarnessActivityTest.kt"
+        "app/src/androidTest/java/dev/androidjtools/debug/DebugHarnessActivityTest.kt",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
-      "observed_result": "Debug provider/failure injection plus journal/receipt instrumentation exists and compiles, but cannot execute without an attached Android device."
+      "observed_result": "GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: passing instrumentation class/case dev.androidjtools.debug.DebugHarnessActivityTest; complete connected suite 81/81 passed with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
     },
     "scaled-font-device": {
       "tier": "emulator_or_real_device",
-      "status": "blocked",
-      "environment": "android-device",
+      "status": "pass",
+      "environment": "github-actions-api35-emulator",
       "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk GRADLE_USER_HOME=$PWD/.gradle-local ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.androidjtools.a11y.ScaledFontNavigationTest",
       "test_refs": [
-        "app/src/androidTest/java/dev/androidjtools/a11y/ScaledFontNavigationTest.kt"
+        "app/src/androidTest/java/dev/androidjtools/a11y/ScaledFontNavigationTest.kt",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
-      "observed_result": "The 2x font-scale navigation/discoverability instrumentation exists and compiles; execution remains blocked because no compatible minSdk 28+ Android target is available."
+      "observed_result": "GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: passing instrumentation class/case dev.androidjtools.a11y.ScaledFontNavigationTest; complete connected suite 81/81 passed with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
     },
     "debug-harness-release-exclusion": {
       "tier": "release_artifact",
@@ -461,23 +487,27 @@
     },
     "a11y-shell-device": {
       "tier": "emulator_or_real_device",
-      "status": "blocked",
-      "environment": "android-device",
+      "status": "pass",
+      "environment": "github-actions-api35-emulator",
       "command": "./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.androidjtools.a11y.TalkBackSemanticsTest",
       "test_refs": [
-        "app/src/androidTest/java/dev/androidjtools/a11y/TalkBackSemanticsTest.kt"
+        "app/src/androidTest/java/dev/androidjtools/a11y/TalkBackSemanticsTest.kt",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
-      "observed_result": "Primary shell/library/waveform accessibility semantics assertions exist and compile in the full Android-test source set, but no compatible minSdk 28+ Android target exists to execute them."
+      "observed_result": "GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: passing instrumentation class/case dev.androidjtools.a11y.TalkBackSemanticsTest; complete connected suite 81/81 passed with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
     },
     "a11y-library-device": {
       "tier": "emulator_or_real_device",
-      "status": "blocked",
-      "environment": "android-device",
+      "status": "pass",
+      "environment": "github-actions-api35-emulator",
       "command": "JAVA_HOME=/usr/lib/jvm/java-17-openjdk GRADLE_USER_HOME=/tmp/androidjtools-gradle ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.androidjtools.ui.library.LibraryScreenTest",
       "test_refs": [
-        "app/src/androidTest/java/dev/androidjtools/ui/library/LibraryScreenTest.kt::keyControlsHaveAccessibilitySemantics"
+        "app/src/androidTest/java/dev/androidjtools/ui/library/LibraryScreenTest.kt::keyControlsHaveAccessibilitySemantics",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
-      "observed_result": "Semantics assertion exists but was not run because no compatible minSdk 28+ Android target is available."
+      "observed_result": "GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: passing instrumentation class/case dev.androidjtools.ui.library.LibraryScreenTest::keyControlsHaveAccessibilitySemantics; complete connected suite 81/81 passed with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
     },
     "performance-10k-unit": {
       "tier": "fixture",
@@ -499,7 +529,9 @@
         "e2e/ui/run_ui_e2e.py",
         ".github/workflows/android-e2e-conformance.yml",
         "artifacts/e2e/performance-api35-40059341069.json",
-        "artifacts/e2e/performance-api35-40059341069-verification.json"
+        "artifacts/e2e/performance-api35-40059341069-verification.json",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml"
       ],
       "observed_result": "GitHub Actions Android E2E Conformance run 40059341069 succeeded on API-35 at befa56e51b3f805c2df97cba02eb5938981b61a3. Instrumentation JSON schema androidjtools.device-performance-evidence/v1 validates as pass: 10,000 tracks initial settle 378.243622 ms (budget 3000), search p95 398.179487 ms (budget 1500), waveform gesture FrameMetrics p95 135.459695 ms (CI-scaled budget 525; scale=7), 27 measured frames and slow-frame ratio 0 (budget 0.25). This is emulator regression evidence, not physical-device timing; frame p50/p99 are not emitted by the existing test and cannot be reconstructed."
     },
@@ -553,14 +585,16 @@
     },
     "hosted-ci": {
       "tier": "hosted_ci",
-      "status": "fail",
+      "status": "pass",
       "environment": "github-actions-api35",
-      "command": "gh run view 35383205247 --json conclusion,jobs,url,headSha,event",
+      "command": "gh run view 40059341069 --json conclusion,headSha,jobs,url && gh run view 40059348937 --json conclusion,headSha,jobs,url",
       "test_refs": [
-        "https://github.com/fkr-0/androidjtools/actions/runs/35383205247",
-        "artifacts/e2e/e2e-closure-20260927-host.json"
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059348937",
+        "https://github.com/fkr-0/androidjtools/actions/runs/40059348937/artifacts/12547281427"
       ],
-      "observed_result": "Hosted API-35 conformance on revision 131b33ef3118882e7aa414f9b245be10a5ef37c7 failed at debug-harness release exclusion after ledger integrity, architecture, backend contracts, and APK builds passed. The preserved dirty E2E seam now targets app-release.apk instead of the obsolete app-release-unsigned.apk, and the 2026-09-27 local host conformance run passes that repaired verifier."
+      "observed_result": "On revision befa56e51b3f805c2df97cba02eb5938981b61a3, hosted CI run 40059341069 passed API-35 emulator conformance with 81/81 passing instrumented tests (0 failures, errors, or skips), including performance regression evidence; full Android CI run 40059348937 passed APK verification and Android 15 screenshot rendering. These runs are emulator/hosted evidence, not the real-device plus real-backend EPIC-18 gate."
     }
   },
   "stories": [
@@ -568,21 +602,19 @@
       "id": "US-001",
       "epic": "EPIC-00-FOUNDATION",
       "verify": "fixture-first launch test",
-      "status": "blocked",
+      "status": "pass",
       "evidence": [
         "ui-host-device"
-      ],
-      "gap": "The fixture-first APK host gate passes, but required install/launch evidence cannot run without an attached Android device."
+      ]
     },
     {
       "id": "US-002",
       "epic": "EPIC-00-FOUNDATION",
       "verify": "navigation UI test",
-      "status": "blocked",
+      "status": "pass",
       "evidence": [
         "ui-host-device"
-      ],
-      "gap": "AppShellE2ETest traverses every major fixture-backed route and compiles, but device instrumentation cannot execute without an attached Android device."
+      ]
     },
     {
       "id": "US-003",
@@ -606,53 +638,48 @@
       "id": "US-010",
       "epic": "EPIC-01-LIBRARY",
       "verify": "library list UI test",
-      "status": "partial",
+      "status": "pass",
       "evidence": [
         "library-unit",
         "library-device"
-      ],
-      "gap": "Dense-list logic is covered; actual device interaction remains unexecuted."
+      ]
     },
     {
       "id": "US-011",
       "epic": "EPIC-01-LIBRARY",
       "verify": "screenshot test",
-      "status": "blocked",
+      "status": "pass",
       "evidence": [
         "androidtest-compile",
         "lane-a-visual-device"
-      ],
-      "gap": "Artwork/compact-metadata semantic and PNG capture assertions now exist and compile, but no compatible minSdk 28+ Android target is available to render the visual evidence."
+      ]
     },
     {
       "id": "US-012",
       "epic": "EPIC-01-LIBRARY",
       "verify": "navigation restoration test",
-      "status": "blocked",
+      "status": "pass",
       "evidence": [
         "library-device"
-      ],
-      "gap": "Matching Compose instrumentation exists but no compatible minSdk 28+ Android target is available."
+      ]
     },
     {
       "id": "US-013",
       "epic": "EPIC-01-LIBRARY",
       "verify": "injected-state tests",
-      "status": "blocked",
+      "status": "pass",
       "evidence": [
         "library-device"
-      ],
-      "gap": "Matching Compose instrumentation exists but no compatible minSdk 28+ Android target is available."
+      ]
     },
     {
       "id": "US-014",
       "epic": "EPIC-01-LIBRARY",
       "verify": "multiselect interaction test",
-      "status": "blocked",
+      "status": "pass",
       "evidence": [
         "library-device"
-      ],
-      "gap": "Matching Compose instrumentation exists but no compatible minSdk 28+ Android target is available."
+      ]
     },
     {
       "id": "US-020",
@@ -694,21 +721,19 @@
       "id": "US-030",
       "epic": "EPIC-03-PLAYBACK-QUEUE",
       "verify": "playback interaction test",
-      "status": "blocked",
+      "status": "pass",
       "evidence": [
         "player-device"
-      ],
-      "gap": "The user-facing playback surfaces require instrumentation evidence; no compatible minSdk 28+ Android target is available."
+      ]
     },
     {
       "id": "US-031",
       "epic": "EPIC-03-PLAYBACK-QUEUE",
       "verify": "player continuity test",
-      "status": "blocked",
+      "status": "pass",
       "evidence": [
         "player-device"
-      ],
-      "gap": "The user-facing playback surfaces require instrumentation evidence; no compatible minSdk 28+ Android target is available."
+      ]
     },
     {
       "id": "US-032",
@@ -741,46 +766,42 @@
       "id": "US-040",
       "epic": "EPIC-04-WAVEFORM",
       "verify": "waveform screenshot test",
-      "status": "blocked",
+      "status": "pass",
       "evidence": [
         "waveform-device",
         "lane-a-visual-device"
-      ],
-      "gap": "Waveform density/render and device-rendered overview/detail/overlay evidence exist, but no compatible minSdk 28+ Android target is available."
+      ]
     },
     {
       "id": "US-041",
       "epic": "EPIC-04-WAVEFORM",
       "verify": "gesture test",
-      "status": "partial",
+      "status": "pass",
       "evidence": [
         "waveform-unit",
         "waveform-device"
-      ],
-      "gap": "Deterministic model behavior passes; gesture/render instrumentation remains blocked by device availability."
+      ]
     },
     {
       "id": "US-042",
       "epic": "EPIC-04-WAVEFORM",
       "verify": "gesture-to-position test",
-      "status": "partial",
+      "status": "pass",
       "evidence": [
         "waveform-unit",
         "waveform-device"
-      ],
-      "gap": "Deterministic model behavior passes; gesture/render instrumentation remains blocked by device availability."
+      ]
     },
     {
       "id": "US-043",
       "epic": "EPIC-04-WAVEFORM",
       "verify": "overlay rendering test",
-      "status": "partial",
+      "status": "pass",
       "evidence": [
         "waveform-unit",
         "waveform-device",
         "lane-a-visual-device"
-      ],
-      "gap": "Overlay model behavior passes and device-rendered canonical/candidate legend evidence exists, but Android execution remains blocked by device availability."
+      ]
     },
     {
       "id": "US-050",
@@ -845,12 +866,11 @@
       "id": "US-060",
       "epic": "EPIC-06-BEATGRID",
       "verify": "grid rendering test",
-      "status": "partial",
+      "status": "pass",
       "evidence": [
         "beatgrid-unit",
         "beatgrid-device"
-      ],
-      "gap": "Beat-grid model/editor semantics pass on the host; rendered device interaction remains blocked because no compatible minSdk 28+ Android target is available."
+      ]
     },
     {
       "id": "US-061",
@@ -893,13 +913,12 @@
       "id": "US-071",
       "epic": "EPIC-07-METADATA",
       "verify": "one-tap rating test",
-      "status": "partial",
+      "status": "pass",
       "evidence": [
         "metadata-lane-c-host",
         "androidtest-compile",
         "metadata-quick-rating-device"
-      ],
-      "gap": "One-tap five-star rating instrumentation exists and compiles, while host quick-action logic passes; device interaction remains unexecuted."
+      ]
     },
     {
       "id": "US-072",
@@ -1253,12 +1272,11 @@
       "id": "US-146",
       "epic": "EPIC-14-ANALYSIS-RELATED",
       "verify": "accept reject canonicalization test",
-      "status": "partial",
+      "status": "pass",
       "evidence": [
         "analysis-lane-c-host",
         "analysis-device"
-      ],
-      "gap": "Journal-only acceptance and APPLIED/NO_OP receipt-gated canonicalization pass on the host, including stale/unknown fail-closed behavior; explicit accept/reject UI instrumentation compiles but is blocked by device availability."
+      ]
     },
     {
       "id": "US-147",
@@ -1320,34 +1338,31 @@
       "id": "US-160",
       "epic": "EPIC-16-DEBUG-HARNESS",
       "verify": "debug provider selector test",
-      "status": "blocked",
+      "status": "pass",
       "evidence": [
         "androidtest-compile",
         "debug-harness-device"
-      ],
-      "gap": "Dedicated debug-harness instrumentation compiles and covers provider/failure injection plus journal/receipt inspection, but cannot execute without an attached Android device."
+      ]
     },
     {
       "id": "US-161",
       "epic": "EPIC-16-DEBUG-HARNESS",
       "verify": "state injector test",
-      "status": "blocked",
+      "status": "pass",
       "evidence": [
         "androidtest-compile",
         "debug-harness-device"
-      ],
-      "gap": "Dedicated debug-harness instrumentation compiles and covers provider/failure injection plus journal/receipt inspection, but cannot execute without an attached Android device."
+      ]
     },
     {
       "id": "US-162",
       "epic": "EPIC-16-DEBUG-HARNESS",
       "verify": "journal inspector UI test",
-      "status": "blocked",
+      "status": "pass",
       "evidence": [
         "androidtest-compile",
         "debug-harness-device"
-      ],
-      "gap": "Dedicated debug-harness instrumentation compiles and covers provider/failure injection plus journal/receipt inspection, but cannot execute without an attached Android device."
+      ]
     },
     {
       "id": "US-163",
@@ -1362,26 +1377,24 @@
       "id": "US-170",
       "epic": "EPIC-17-ACCESSIBILITY-PERFORMANCE",
       "verify": "semantics test",
-      "status": "blocked",
+      "status": "pass",
       "evidence": [
         "androidtest-compile",
         "a11y-shell-device",
         "a11y-library-device",
         "cues-device",
         "loops-device"
-      ],
-      "gap": "TalkBack-oriented semantics assertions compile across primary surfaces, but no compatible minSdk 28+ Android target is available to execute traversal/semantics behavior."
+      ]
     },
     {
       "id": "US-171",
       "epic": "EPIC-17-ACCESSIBILITY-PERFORMANCE",
       "verify": "scaled-font screenshot test",
-      "status": "blocked",
+      "status": "pass",
       "evidence": [
         "androidtest-compile",
         "scaled-font-device"
-      ],
-      "gap": "The 2x font-scale test now requires essential navigation/search actions to remain displayed and compiles, but cannot execute without a compatible minSdk 28+ Android target."
+      ]
     },
     {
       "id": "US-172",

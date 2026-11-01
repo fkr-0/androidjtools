@@ -17,7 +17,7 @@ No upstream production implementation was modified by this lane.
 
 Independent read-only review remains pending and is still a hard qualification requirement; this evidence refresh does not pre-claim approval.
 
-## Current qualification snapshot
+## Historical qualification snapshot — 2026-09-29
 
 Refreshed on 2026-09-29 from the canonical story catalog and current executable evidence:
 
@@ -171,3 +171,21 @@ Canonical task: `ANDROIDJTOOLS-E2E-CLOSURE-R62-20260929`. A fresh replay at HEAD
 - Protected `e2e/parity/run_conformance.py` and `.github/workflows/android-e2e-conformance.yml` remain unchanged at SHA-256 `4ea8c95d9bac98d581b7032546f48cfdf438a35c07242b66d54d4dbe7ab47ab4` and `1fa4281c81873228594f238fa74687e880714fe58f798a95c79ac33dff780bfc`.
 
 Machine-readable receipt: `artifacts/e2e/closure-r62.json`.
+
+## API-35 hosted emulator parity refresh — 2026-11-01
+
+Canonical OCP task: `ANDROIDJTOOLS-01-PARITY-LEDGER-REFRESH-20261101-D7F283`. The historical R44–R62 snapshots above describe local runs from September and do not override this newer hosted CI evidence. Both runs below executed on source revision `befa56e51b3f805c2df97cba02eb5938981b61a3` on 2026-10-24:
+
+- [Android E2E Conformance #40059341069](https://github.com/fkr-0/androidjtools/actions/runs/40059341069) completed its **API-35 emulator instrumentation** job successfully. Its `androidjtools-api35-e2e-conformance` artifact (artifact ID `12546559012`) contains the Gradle connected-test JUnit XML (`app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml`): **81 tests, 0 failures, 0 errors, 0 skipped**, across 22 test classes. The artifact's `artifacts/e2e/ui-e2e.json` confirms one compatible `emulator-5554` Android API-35 target and `:app:connectedDebugAndroidTest` exit 0; its `artifacts/e2e/conformance.json` says `emulator-e2e-passed-not-full-conformance`.
+- [Full Android CI #40059348937](https://github.com/fkr-0/androidjtools/actions/runs/40059348937) passed the `verify-and-build-apk` job and Android-15 `Render Android UI screenshots` job. Its `androidjtools-android15-ui-screenshots` artifact (artifact ID `12547281427`) contains five top-level screen PNGs: library, collections, preparation, suggestions and sync. This screenshot job is additional UI visual evidence, not a substitute for the instrumented JUnit report.
+- The API-35 artifact includes `artifacts/e2e/device-performance.json`, marked `pass`: 10,000-track initial settle 378.24 ms vs a 3,000 ms limit, search p95 398.18 ms vs 1,500 ms, and waveform frame p95 135.46 ms vs the emulator-scaled 525 ms threshold (27 frame samples and zero slow-frame ratio). These are **emulator regression thresholds**, not physical-device performance guarantees.
+
+The JUnit XML identifies passed tests for the shell, library, player, waveform, beatgrid, cue/loop semantics, quick rating, analysis, debug harness, TalkBack semantics, 2x font scaling, visual parity, and performance. Only story requirements directly exercised by these test cases qualify for emulator-tier promotion. In particular, this evidence does **not** establish actual hardware MediaSession/Bluetooth behavior (US-150/151) or Android-to-real-Sample-Lib pairing, pull, push, receipts and reconnect (US-120–123, US-130–132, US-181). Offline airplane-mode media playback (US-094), complete real-backend resilience (US-182), and other unexercised requirements remain non-pass. The independent-review gate remains separate, and passing hosted CI does not by itself qualify EPIC-18.
+
+The refreshed 87-story ledger records **73 pass / 4 partial / 10 blocked / 0 fail / 0 missing**. Compared with the original September 49/13/25 snapshot, this includes 15 blocked-to-pass and eight partial-to-pass promotions backed by the exact API-35 JUnit suite; US-144 was separately resolved by the stem transport integration. The remaining **blocked** stories are US-120–123, US-130–132, US-150–151 and US-181 (real backend or physical-device requirements). The remaining **partial** stories are US-055, US-091, US-094 and US-182 (requirements not fully exercised by the CI emulator). In strict mode, the remaining non-pass stories, `real-core-e2e` and pending independent approval continue to fail qualification. The `hosted-ci` evidence itself is now `pass`.
+
+Regeneration and gates:
+
+    python3 e2e/parity/generate_matrix.py
+    python3 e2e/parity/validate_matrix.py
+    python3 e2e/parity/validate_matrix.py --require-qualified

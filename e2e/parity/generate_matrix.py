@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 STORIES_PATH = ROOT / "docs" / "user-stories.yml"
 OUTPUT_PATH = ROOT / "docs" / "parity" / "parity.json"
-TASK_ID = "ANDROIDJTOOLS-WAVE5-PARITY-E2E-20260915"
+TASK_ID = "ANDROIDJTOOLS-01-PARITY-LEDGER-REFRESH-20261101-D7F283"
 OBSERVED_AT = "2026-11-01T19:28:00Z"
 
 STORY_RE = re.compile(
@@ -717,21 +717,72 @@ EVIDENCE = {
     ),
     "hosted-ci": evidence(
         tier="hosted_ci",
-        status="fail",
+        status="pass",
         environment="github-actions-api35",
-        command="gh run view 35383205247 --json conclusion,jobs,url,headSha,event",
+        command=(
+            "gh run view 40059341069 --json conclusion,headSha,jobs,url && "
+            "gh run view 40059348937 --json conclusion,headSha,jobs,url"
+        ),
         refs=[
-            "https://github.com/fkr-0/androidjtools/actions/runs/35383205247",
-            "artifacts/e2e/e2e-closure-20260927-host.json",
+            "https://github.com/fkr-0/androidjtools/actions/runs/40059341069",
+            "https://github.com/fkr-0/androidjtools/actions/runs/40059341069/artifacts/12546559012",
+            "https://github.com/fkr-0/androidjtools/actions/runs/40059348937",
+            "https://github.com/fkr-0/androidjtools/actions/runs/40059348937/artifacts/12547281427",
         ],
         result=(
-            "Hosted API-35 conformance on revision 131b33ef3118882e7aa414f9b245be10a5ef37c7 failed "
-            "at debug-harness release exclusion after ledger integrity, architecture, backend contracts, and APK "
-            "builds passed. The preserved dirty E2E seam now targets app-release.apk instead of the obsolete "
-            "app-release-unsigned.apk, and the 2026-09-27 local host conformance run passes that repaired verifier."
+            "On revision befa56e51b3f805c2df97cba02eb5938981b61a3, hosted CI run "
+            "40059341069 passed API-35 emulator conformance with 81/81 passing instrumented tests "
+            "(0 failures, errors, or skips), including performance regression evidence; full Android "
+            "CI run 40059348937 passed APK verification and Android 15 screenshot rendering. "
+            "These runs are emulator/hosted evidence, not the real-device plus real-backend EPIC-18 gate."
         ),
     ),
 }
+
+# API-35 hosted CI provenance, verified from the Gradle JUnit artifact.
+# Run 40059341069: 81 cases, 0 failures/errors/skips, emulator-5554 / API 35;
+# run 40059348937: APK verification and Android-15 screenshots both green.
+# Keep command/test source references for local reproduction alongside run evidence.
+CI_API35_RUN = "https://github.com/fkr-0/androidjtools/actions/runs/40059341069"
+CI_API35_ARTIFACT = CI_API35_RUN + "/artifacts/12546559012"
+CI_API35_CASE_CLASSES = {
+    "library-device": "dev.androidjtools.ui.library.LibraryScreenTest",
+    "player-device": "dev.androidjtools.ui.player.PlayerScreenTest",
+    "waveform-device": "dev.androidjtools.ui.waveform.WaveformScreenTest",
+    "beatgrid-device": "dev.androidjtools.prep.beatgrid.BeatGridEditorTest",
+    "cues-device": "dev.androidjtools.prep.cues.CueEditorSemanticsTest",
+    "loops-device": "dev.androidjtools.prep.loops.LoopEditorSemanticsTest",
+    "metadata-quick-rating-device": "dev.androidjtools.ui.metadata.MetadataQuickRatingTest",
+    "collections-device": "dev.androidjtools.ui.collections.CollectionsScreenTest",
+    "analysis-device": "dev.androidjtools.ui.analysis.AnalysisAssistantContentTest",
+    "ui-host-device": "dev.androidjtools.e2e.AppShellE2ETest",
+    "lane-a-visual-device": "dev.androidjtools.visual.LaneAVisualParityTest",
+    "debug-harness-device": "dev.androidjtools.debug.DebugHarnessActivityTest",
+    "scaled-font-device": "dev.androidjtools.a11y.ScaledFontNavigationTest",
+    "a11y-shell-device": "dev.androidjtools.a11y.TalkBackSemanticsTest",
+    "a11y-library-device": "dev.androidjtools.ui.library.LibraryScreenTest::keyControlsHaveAccessibilitySemantics",
+    "performance-device-gate": "dev.androidjtools.performance.PerformanceRegressionTest",
+}
+for _evidence_id, _test_class in CI_API35_CASE_CLASSES.items():
+    _record = EVIDENCE[_evidence_id]
+    if _record["tier"] != "emulator_or_real_device" or _record["status"] not in {"blocked", "pass"}:
+        raise RuntimeError(f"unexpected pre-CI evidence state: {_evidence_id}")
+    _record["status"] = "pass"
+    _record["test_refs"].extend([
+        CI_API35_ARTIFACT,
+        "CI artifact JUnit: app/build/outputs/androidTest-results/connected/debug/TEST-emulator-5554 - 15-_app-.xml",
+    ])
+    if _evidence_id == "performance-device-gate":
+        # Retain the independently verified threshold and measurement details.
+        continue
+    _record["environment"] = "github-actions-api35-emulator"
+    _record["observed_result"] = (
+        f"GitHub Actions run 40059341069 on befa56e (2026-10-24), Android API-35 emulator-5554: "
+        f"passing instrumentation class/case {_test_class}; complete connected suite 81/81 passed "
+        "with zero failures/errors/skips. JUnit XML, UI runner JSON, and device performance "
+        "JSON are in the linked CI artifact. Emulator evidence does not establish hardware or real-backend behavior."
+    )
+
 
 PLAN: dict[str, dict] = {}
 
@@ -840,6 +891,40 @@ assign(story_ids(181), "blocked", ["samplelib-real-djxml", "real-core-e2e"], "Re
 assign(story_ids(182), "partial", ["resilience-host-integration", "conflict-unit", "samplelib-fake-http", "real-core-e2e"], "Offline/reconnect/process-death resilience passes at integrated host/fake-backend tiers; the required real-device plus real-backend traversal remains blocked.")
 
 
+# CI API-35 full instrumentation resolved only these formerly blocked/partial
+# stories, via the exact passing test classes linked to their evidence records.
+CI_API35_PROMOTED_STORIES = {
+    "US-001",
+    "US-002",
+    "US-010",
+    "US-011",
+    "US-012",
+    "US-013",
+    "US-014",
+    "US-030",
+    "US-031",
+    "US-040",
+    "US-041",
+    "US-042",
+    "US-043",
+    "US-060",
+    "US-071",
+    "US-146",
+    "US-160",
+    "US-161",
+    "US-162",
+    "US-170",
+    "US-171",
+    "US-172",
+    "US-173",
+}
+for _story_id in CI_API35_PROMOTED_STORIES:
+    if PLAN[_story_id]["status"] not in {"blocked", "partial", "pass"}:
+        raise RuntimeError(f"unexpected pre-CI story state: {_story_id}")
+    PLAN[_story_id]["status"] = "pass"
+    PLAN[_story_id].pop("gap", None)
+
+
 def load_stories() -> list[dict]:
     stories: list[dict] = []
     for line in STORIES_PATH.read_text(encoding="utf-8").splitlines():
@@ -923,11 +1008,11 @@ def main() -> int:
         "environment": {
             "host_java": "17 (explicit /usr/lib/jvm/java-17-openjdk; system default 26.0.2.1 is incompatible with this Gradle/Kotlin toolchain)",
             "gradle_user_home": "$PWD/.gradle-local (repository-local isolated writable cache for the fresh integrated gate)",
-            "android_device": "Local host has no minSdk 28+ adb target; API-35 hosted emulator instrumentation passed for performance only. Physical-device-required stories remain blocked.",
+            "android_device": "Local host has no minSdk 28+ adb target; GitHub Actions run 40059341069 passed 81/81 emulator-5554 API-35 instrumentation cases. Physical-device/backend gates remain separate.",
             "real_sample_lib": "/home/user/code/sample-lab/third_party/sample-lib",
             "real_sample_lib_sync": "qualified: /v1/sync/hello, /v1/sync/pair, /v1/sync/pull, /v1/sync/push and receipt routes present",
             "real_sample_lib_playlist_authority": "qualified: canonical playlist identity/order tests pass",
-            "hosted_ci": "Android E2E Conformance/API-35 run 40059341069 succeeded at befa56e51b3f805c2df97cba02eb5938981b61a3 and exported validated device-performance JSON (CI budget scale=7); no physical-device claim",
+            "hosted_ci": "runs 40059341069 (API-35 emulator, 81/81 instrumentation) and 40059348937 (full Android CI APK verification and screenshots) passed on befa56e; physical-device and real-backend evidence remains separate",
         },
         "status_counts": status_counts,
         "evidence": EVIDENCE,
