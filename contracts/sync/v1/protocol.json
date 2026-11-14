@@ -57,7 +57,7 @@
   },
   "capabilities": {
     "pull": ["asset", "interval", "marker", "tag", "tag_attachment", "analysis_suggestion", "asset_file"],
-    "mutations": ["interval.editor_state.replace", "asset.metadata.patch", "tag.ensure_attach", "tag.detach", "analysis.suggestion.accept"],
+    "mutations": ["interval.editor_state.replace", "asset.metadata.patch", "tag.ensure_attach", "tag.detach", "analysis.suggestion.accept", "analysis_suggestion.accept"],
     "playlists": "canonical_v1",
     "analysis": ["suggestions.read"],
     "media": ["resource_uri", "content_hash", "range"]
@@ -76,14 +76,15 @@
       },
       "tag.ensure_attach": {"entity_types": ["tag_attachment"], "base_revision_policy": "must_be_null_create_or_ensure"},
       "tag.detach": {"entity_types": ["tag_attachment"], "base_revision_policy": "required_existing"},
-      "analysis.suggestion.accept": {"entity_types": ["asset", "interval"], "base_revision_policy": "required_existing"}
+      "analysis.suggestion.accept": {"entity_types": ["asset", "interval"], "base_revision_policy": "required_existing", "implementation_status": "reserved_not_advertised_by_current_vendor"},
+      "analysis_suggestion.accept": {"entity_types": ["analysis_suggestion"], "identity_authority": "pulled_analysis_suggestion_id", "base_revision_policy": "required_existing", "revision_authority": "pulled_analysis_suggestion_revision", "capability_required": "analysis_suggestion.accept", "payload": {"required": ["target_interval_id"], "optional": ["bpm"]}}
     },
     "replay": "same mutation_id and canonical body returns the original receipt without reapplying",
     "collision": "same mutation_id with a different canonical body is rejected with idempotency_key_reused",
     "batch_semantics": "serial_request_order_one_authoritative_receipt_per_mutation_not_cross_entity_atomic"
   },
   "receipt_outcomes": ["applied", "no_op", "rejected", "conflict"],
-  "conflict_merge_classes": ["safe_fieldwise", "editor_aggregate", "ordered_collection", "delete_vs_edit", "identity_conflict", "incompatible_schema"],
+  "conflict_merge_classes": ["safe_fieldwise", "editor_aggregate", "ordered_collection", "delete_vs_edit", "identity_conflict", "incompatible_schema", "analysis_suggestion"],
   "conflict_merge_authority_field": "merge_safe_fields",
   "sync_states": {
     "compatible": {"endpoint": "hello", "effect": "negotiation succeeds"},
