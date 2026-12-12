@@ -683,7 +683,18 @@ class SampleLibLiveContractTest {
             assertNull(h.trackOf("analysis").key)
             assertEquals("interval-analysis", h.library().fullSpanIntervalOf("asset-analysis"))
             assertNull(suggestions.single { it.kind == dev.androidjtools.core.model.SuggestionKind.KEY }.confidence)
-            assertTrue(h.provider.capabilities.value.all { it.available })
+            val advertised = h.manager.capabilities.value!!.analysis
+            val presented = h.provider.capabilities.value
+            assertEquals(
+                setOf("tempo", "key", "beat_grid", "cue_candidates", "stem"),
+                presented.map { it.id.removePrefix("analysis.") }.toSet(),
+            )
+            // A missing server capability must remain unavailable, not be inferred
+            // from the presence of other analysis suggestions.
+            presented.forEach {
+                assertEquals(it.id, it.id.removePrefix("analysis.") in advertised, it.available)
+            }
+            assertTrue(advertised.containsAll(setOf("tempo", "key", "beat_grid", "cue_candidates")))
         } finally {
             h.close()
         }

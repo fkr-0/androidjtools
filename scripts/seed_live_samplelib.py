@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Seed a disposable Sample Lib database with the sync fixture (asset-1 / interval-1 / marker-a, asset-2,
-and the folder "Sets" holding the playlist "Warmup"), plus five analysed tracks for the analysis-suggestion tests.
+and the folder "Sets" holding the playlist "Warmup"), plus six analysed tracks for the analysis-suggestion tests.
 
-Each analysed track (asset-analysis, asset-accept-a, asset-accept-b, asset-replace, asset-cues) has a full-length
+Each analysed track (asset-analysis, asset-accept-a, asset-accept-b, asset-replace, asset-cues, asset-wire) has a full-length
 interval (interval-<name>) and three COMPLETED persisted analysis runs written in the shapes the server reads them
 (see ANALYSIS_RUNS): an Essentia run that yields the key only (the later runs win the other kinds), a tempo-candidates
 run that yields tempo and beat grid, and a chop-workbench run that yields cue candidates. Tests that mutate
@@ -37,7 +37,7 @@ def write_wav(path: Path, seconds: float, hz: float) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-ANALYSED_TRACKS = ("analysis", "accept-a", "accept-b", "replace", "cues")
+ANALYSED_TRACKS = ("analysis", "accept-a", "accept-b", "replace", "cues", "wire")
 
 # (suffix, tool_name, tool_version, operation, completed_at, output_json). Timestamps are fixed and in the past so a run
 # posted during a test is always the newest. Expected suggestions per track, as the tests assert them:
