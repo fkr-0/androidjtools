@@ -276,8 +276,11 @@ class SampleLibHttpTransport(
             val parsed = raw.takeIf(String::isNotBlank)?.let { body ->
                 try {
                     json.parseToJsonElement(body)
-                } catch (exc: Exception) {
-                    throw SampleLibFailure.InvalidResponse("Sample Lib returned malformed JSON")
+                } catch (_: Exception) {
+                    // An HTTP authentication/protocol failure may be rendered by a reverse proxy as HTML.
+                    // Preserve the authoritative status rather than misclassifying it as malformed JSON.
+                    if (it.isSuccessful) throw SampleLibFailure.InvalidResponse("Sample Lib returned malformed JSON")
+                    null
                 }
             }
             if (!it.isSuccessful) {
@@ -290,13 +293,20 @@ class SampleLibHttpTransport(
     private fun mapHttpFailure(response: Response, parsed: JsonElement? = null, isPairing: Boolean = false) {
         if (response.isSuccessful) return
         val obj = parsed as? JsonObject
-        val type = obj?.get("type")?.jsonPrimitive?.contentOrNull
-        val error = obj?.get("error") as? JsonObject
-            ?: (obj?.get("detail") as? JsonObject)?.get("error") as? JsonObject
-        val code = error?.get("code")?.jsonPrimitive?.contentOrNull
+        // FastAPI wraps domain errors in detail; direct contract fixtures may not.
+        val detail = obj?.get("detail") as? JsonObject
+        val domain = detail ?: obj
+        // Error envelopes are advisory; invalid field types must not mask HTTP status.
+        fun errorString(element: JsonElement?): String? =
+            (element as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull
+        fun errorVersions(name: String): List<String> =
+            (domain?.get(name) as? JsonArray)?.mapNotNull(::errorString) ?: emptyList()
+        val type = errorString(domain?.get("type"))
+        val error = domain?.get("error") as? JsonObject
+        val code = errorString(error?.get("code"))
         when {
             response.code == 401 && isPairing -> throw SampleLibFailure.PairingRejected()
-            response.code == 403 && code == "scope_forbidden" -> throw SampleLibFailure.ScopeForbidden()
+            response.code == 403 && (code == "scope_forbidden" || code == "insufficient_scope") -> throw SampleLibFailure.ScopeForbidden()
             response.code == 401 || response.code == 403 -> throw SampleLibFailure.AuthRequired()
             response.code == 404 && code == "entity_not_found" -> throw SampleLibFailure.EntityNotFound()
             response.code == 404 && response.request.url.encodedPath.contains("/receipts/") -> {
@@ -304,12 +314,12 @@ class SampleLibHttpTransport(
             }
             response.code == 426 || type == "hello_incompatible" -> {
                 throw SampleLibFailure.Incompatible(
-                    requested = obj?.stringListOrEmpty("requested_versions") ?: emptyList(),
-                    supported = obj?.stringListOrEmpty("supported_versions") ?: emptyList(),
+                    requested = errorVersions("requested_versions"),
+                    supported = errorVersions("supported_versions"),
                 )
             }
             response.code == 409 && (type == "pull_cursor_expired" || code == "cursor_expired") -> {
-                throw SampleLibFailure.CursorExpired(obj?.get("authority_generation")?.jsonPrimitive?.contentOrNull.orEmpty())
+                throw SampleLibFailure.CursorExpired(errorString(domain?.get("authority_generation")).orEmpty())
             }
             response.code >= 500 -> throw SampleLibFailure.Unavailable()
             else -> throw SampleLibFailure.InvalidResponse("Sample Lib HTTP ${response.code}${code?.let { ": $it" }.orEmpty()}")
