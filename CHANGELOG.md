@@ -4,6 +4,16 @@ All notable changes to Android DJ Tools are documented here.
 
 ## Unreleased
 
+## 0.2.0-rc.3 - 2026-12-16
+
+Sync protocol compatibility: contract v1; Android client supports v1 (highest mutually supported version; no silent downgrade).
+
+Local candidate for coordinated Sample Lab / Sample Lib release; public signing and API-35 device instrumentation remain separate gates.
+
+- Decode stem suggestions and improve analysis integration.
+- Qualify negotiated sync capabilities, typed HTTP errors, analysis receipts and replay, and media hash/range handling against the actual Sample Lib server.
+- Retain explicit device timing and physical MediaSession / AVRCP qualification limitations. Local JVM and APK verification do not establish device behavior.
+
 ### Packaging hardening (EPIC-19)
 
 - Preserve SQLite v1 cached entities and cursor metadata on reopen. Unknown or newer schema versions now fail closed without deleting cached records; forward-only, transactional migrations and rollback tests provide a foundation for future schema upgrades.
