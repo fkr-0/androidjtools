@@ -1,0 +1,163 @@
+schema: androidjtools.release-evidence
+version: 1
+campaign: MUSIC-RELEASE-20261216
+task: MUSIC-RELEASE-20261216-REL-3
+attempt: 1
+status: local_candidate_qualified
+date: "2026-12-16"
+source:
+  canonical_project: /home/user/code/androidjtools
+  worktree: /home/user/.ws-bridge/worktrees/androidjtools-b744723a
+  base: 232de20c9d7a7d23569dcc7061ac0bf1069b53c7
+  metadata_commit: 778aa161412e9edd6467a241f3bcedc12069dc14
+  notes_commit: d6bdfa31887897c255366c878d8fc9adef9329d4
+  rel0: 0773fb87af01ef1723cd22ea614e6bafae265e38
+  rel0_android_recovery_hashes_verified: true
+  runtime_changes: version_metadata_only
+  retained_ref: release/music-20261216-rel3-android
+release:
+  version: 0.2.0-rc.3
+  version_code: 7
+  previous_version: 0.2.0-rc.2
+  previous_version_code: 6
+  previous_tag: v0.2.0-rc.2
+  previous_tag_commit: befa56e51b3f805c2df97cba02eb5938981b61a3
+  reserved_tag: v0.2.0-rc.3
+  tag_created: false
+toolchain:
+  java: 17.0.21.0.3
+  gradle: "8.7"
+  gradle_user_home: /home/user/code/androidjtools/.gradle-local
+  agp: 8.5.2
+  kotlin: 1.9.24
+  sdk: /opt/android-sdk
+  compile_sdk: 35
+  target_sdk: 35
+  min_sdk: 28
+  ndk: 25.0.8775105
+  build_tools: 34.0.0
+  workers: 1
+  gradle_heap: 1536m
+  offline: true
+  official_signing_inputs: excluded
+verification:
+  gradle:
+    environment: >-
+      JAVA_HOME=/usr/lib/jvm/java-17-openjdk ANDROID_HOME=/opt/android-sdk
+      ANDROID_SDK_ROOT=/opt/android-sdk
+      GRADLE_USER_HOME=/home/user/code/androidjtools/.gradle-local
+      PATH with JAVA_HOME/bin prepended; ANDROID_KEYSTORE_FILE,
+      ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD,
+      ANDROID_NDK_HOME unset; no worktree keystore.properties.
+    command: >-
+      ./gradlew --offline --no-daemon --max-workers=1
+      -Dorg.gradle.jvmargs="-Xmx1536m -Dfile.encoding=UTF-8"
+      -Pkotlin.compiler.execution.strategy=in-process
+      -PrequireReleaseSigning=false --continue
+      :app:testDebugUnitTest :app:compileDebugAndroidTestKotlin
+      :app:lintDebug :app:assembleDebug :app:assembleRelease --stacktrace
+    exit: 0
+    elapsed_seconds: 402
+    executed_tasks: 122
+    log: .rel3-evidence/gradle.log
+    sha256: 985da2cf78a4dacd0775d658bdf4f2bde10de763cdbeb293ab29ab5e11607e87
+  unit:
+    status: pass
+    suites: 73
+    total: 623
+    passed: 599
+    skipped: 24
+    failures: 0
+    errors: 0
+    skipped_suites: [SampleLibWireLiveQualificationTest, SampleLibLiveContractTest]
+    skipped_reason: live server not configured; exact original R4 reports retained
+    report: .rel3-evidence/unit-evidence.json
+    sha256: 954a33ce4a76f574a44b458370fbe0599f785b84356307a33e8b95818100e157
+  instrumentation_compile: {status: pass, class_files: 236}
+  lint:
+    status: pass
+    errors: 0
+    warnings: 11
+    information: 1
+    report: app/build/reports/lint-results-debug.xml
+    sha256: 5fc364333fff16c54d3112ee5d53c3d7be1a8cc58d85b8170e7ac5cef028981b
+  lint_vital_release: pass
+  assemble_debug: pass
+  assemble_release: pass
+  ancillary:
+    - {command: "python3 scripts/release_protocol_note.py --check", exit: 0, log: .rel3-evidence/protocol.log, sha256: 7d6c8f267995830d9181f109d35c339d2b3384da88e4350e3443667b4e52aa34}
+    - {command: "python3 -m unittest discover -s test-server -p 'test_*.py' -v", exit: 0, passed: 34, log: .rel3-evidence/fixture.log, sha256: 50e41974c2494bfbd6d9401e7c150c0ec69f12d0e77f28a6ad813de61237507f}
+    - {command: "PYTHONPATH=test-server/samplelib python3 -m unittest discover -s test-server/samplelib -p 'test_*.py' -v", exit: 0, passed: 40, log: .rel3-evidence/samplelib.log, sha256: bbca73f033fd0aa16eef9e5c289923abe43e02786b6f32a6ad29d5e88f7e8953}
+    - {command: "python3 -m unittest discover -s scripts -p 'test_*.py' -v", exit: 0, passed: 34, log: .rel3-evidence/scripts.log, sha256: 83f158cc033eeff34e9cd56e0d92bb29d0f813c68c2a36de2cd53460b2d92432}
+artifacts:
+  verification_command: "python3 .rel3-evidence/verify-apks.py debug; python3 .rel3-evidence/verify-apks.py release"
+  verification_exit: 0
+  receipt: .rel3-evidence/apk-evidence.json
+  receipt_sha256: e5cc52bbfbdaae584e479f661a4e4ca02a7320b04ce126437d778a95579449f1
+  verifier_sha256: e72a4854c553536c4aa9aca11289da418269d361a22439e2cb4cceda2c191acd
+  abis: [arm64-v8a, armeabi-v7a, x86, x86_64]
+  certificate_dn: "C=US, O=Android, CN=Android Debug"
+  certificate_sha256: 8d6c5d74321df01d3affce39c14bf0bec213e2d8bb6b2859f6e15c98a309453e
+  signature_scheme: v2
+  debug:
+    path: app/build/outputs/apk/debug/app-debug.apk
+    bytes: 68590442
+    sha256: f8ede287ba830c4e7c31ef95802d7e8875688c063c225aedb504103d9ca3fea0
+    package: dev.androidjtools.debug
+    version_name: 0.2.0-rc.3-debug
+    debuggable: true
+    signature_mode: unofficial_debug
+  release:
+    path: app/build/outputs/apk/release/app-release.apk
+    bytes: 50965604
+    sha256: b771abf46ad9bf7d3820660395b69dbdd23375af6abb754c33990ace02ddfc86
+    package: dev.androidjtools
+    version_name: 0.2.0-rc.3
+    debuggable: false
+    signature_mode: unofficial_debug
+    manifest_hardening: pass
+  checks_both: [manifest, launcher, version_code, min_sdk, target_sdk, native_abis, zip_crc, zipalign, apksigner, debug_certificate]
+http:
+  evidence: retained_actual_R4
+  android: 232de20c9d7a7d23569dcc7061ac0bf1069b53c7
+  backend: f718f31eb77e7012d074ed73b2b92a5389a62750
+  passed: 48
+  failures: 0
+  errors: 0
+  skipped: 0
+  receipt: .rel3-evidence/r4-http/receipt.json
+  receipt_sha256: 53cd15612482eab65c1da624055b40c9f1c20cd766d003a792558abba8095af2
+  original_log_sha256: 1a69f4f60dc8f16d7e658ef61065d4d4d39153424ee9fc3b574b5f279a46318f
+  observed_rel1_candidate: d387e6d88cb0247a07eca2925a3f6e0cdbd6fb9f
+  reuse_scope: unchanged Android sync protocol, auth, routes, status/error and ordinary HTTP transport
+  rel4_dependency: >-
+    REL-1 d387e6d adds Python 3.11 extensible PCM handling in storage,
+    preview peaks, chops and provider inputs. This is a changed media behavior
+    boundary, not a new sync schema. On final REL-1 installed artifact verify
+    extensible PCM ingest/preview and the Android media hash/range path
+    (disposable backend and fixture), plus review any later wire delta.
+    Retain unchanged R4 transport evidence; rerun affected live Kotlin suites
+    if final backend changes the relevant wire assumptions.
+limitations:
+  - AGP 8.5.2 tested through compile SDK 34; existing SDK 35 warning retained.
+  - Instrumentation compiled, not executed; no device installation or emulator boot.
+  - Official signing and public API-35 instrumentation separate from local qualification.
+  - APKs debug-signed; not a public release or a verified upgrade from official rc.2.
+  - Fresh byte-identical double-build not executed; historical debug D8 reproducibility caveat remains.
+  - No claim of fresh 48/48 actual HTTP against REL-1; final media boundary check above.
+  - Private evidence and build products not distribution inputs.
+side_effects:
+  main_changed: false
+  official_signing: false
+  tag_created: false
+  pushed: false
+  published: false
+  deployed: false
+  device_installed: false
+  emulator_booted: false
+  production_data_changed: false
+orh_start:
+  checkin_id: 84f5c76c-17c0-4cd4-8f33-45dce2ed6bbc
+  event_id: 84f5c76c-17c0-4cd4-8f33-45dce2ed6bbc
+  exit: 0
+  event_status: written_verified
