@@ -1,0 +1,670 @@
+{
+  "totals": {
+    "tests": 623,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 24
+  },
+  "passed": 599,
+  "suite_count": 73,
+  "suites": [
+    {
+      "suite": "dev.androidjtools.device.DeviceMediaIdentityTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.device.DeviceMediaIdentityTest.xml",
+      "sha256": "149de07955eb56c5ab91f7ebde260368b0314b5a0a45e4494b317791348af9aa",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.fixture.FixtureProvidersTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.fixture.FixtureProvidersTest.xml",
+      "sha256": "531e7008d6c71153499814f13cb16f60c612d58eb1f6e6537efc44f0c9bbe316",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.interop.DjxmlInteropQualificationTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.interop.DjxmlInteropQualificationTest.xml",
+      "sha256": "5fdc78a5f6d0d05041ceb6b4d8338aff24ffde4f6a843f46ed9a42b0b0daccb6",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.live.DeckLoadAvailabilityTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.live.DeckLoadAvailabilityTest.xml",
+      "sha256": "3f55c81fcd57f093e06b2e19c5dff87c644ec71bd047b218509811ba5d284fec",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.live.LiveDspRackTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.live.LiveDspRackTest.xml",
+      "sha256": "f9bab436fea65311653e50c6d7ee31f6d5e904f918c4e7fa4771e062ec09f722",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.live.LivePerformanceControllerTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.live.LivePerformanceControllerTest.xml",
+      "sha256": "545e380359625de88fe63328a014853951c790c265df76de3f7410e38fc271fe",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.live.Media3LiveDspAudioProcessorTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.live.Media3LiveDspAudioProcessorTest.xml",
+      "sha256": "456c77e5dde98f86799e0f4d95382796c7696e837d49db8a6c28277b6d56196d",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.live.MidiPacketParserTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.live.MidiPacketParserTest.xml",
+      "sha256": "61ea26e3fdd51bd56c4d41fc65fd23a3e477ee1e6b549c027c3e65bc79b5676a",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.offline.download.OfflineDownloadCleanupTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.offline.download.OfflineDownloadCleanupTest.xml",
+      "sha256": "6869fd7bc90f73a7d31611bcf1830be24e037533aff25d14a9447354a187fb65",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.offline.download.OfflineDownloadEngineTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.offline.download.OfflineDownloadEngineTest.xml",
+      "sha256": "7737925ad60774c33bebbd485282db83457880db293bc167686b546444d7b9f0",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.offline.download.OfflineDownloadJobGateTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.offline.download.OfflineDownloadJobGateTest.xml",
+      "sha256": "1d1de09ab174c0fc5ea734e26bf27e819f66210eca15e0dd07fb9e15c14fefad",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.offline.download.OfflineMediaResolverQuickTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.offline.download.OfflineMediaResolverQuickTest.xml",
+      "sha256": "c663e95ce637acd14cf3095ff204d623278144264220b9812207df31d7440a86",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.offline.download.OfflinePlaybackIntegrationTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.offline.download.OfflinePlaybackIntegrationTest.xml",
+      "sha256": "a377052249b7bce99d8363701025e788fda3407bf3c539d3ce6cd0ed96e56d58",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.playback.AudioFocusPolicyTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.playback.AudioFocusPolicyTest.xml",
+      "sha256": "39b4266ee555afe60c94b53103204a46c8716d0d9b45bf8759649ba6d33544d4",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.playback.Media3PlaybackProviderTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.playback.Media3PlaybackProviderTest.xml",
+      "sha256": "72a0e3ee4a08236f087c5a498214b4f6888341616f644eb76f2812fb51692ea2",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.playback.PlaybackErrorTextTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.playback.PlaybackErrorTextTest.xml",
+      "sha256": "908a06e3c29ac283bbb3236e9bb6e1ef62da5f34a07eb1b8f55d547c92f9261a",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.playback.PlayerQueueControllerTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.playback.PlayerQueueControllerTest.xml",
+      "sha256": "fb9855e2daf217edffd38f2cdcc03f0ef821a0458492a0b19a9acda4a2ca938c",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.prep.beatgrid.BeatGridPreparationTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.prep.beatgrid.BeatGridPreparationTest.xml",
+      "sha256": "1d5aa5db4ae27faf869b7bfe6c53e29296b1e4f430a987ed02b86c2ff06277b9",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.prep.cues.CueEditorTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.prep.cues.CueEditorTest.xml",
+      "sha256": "3dc8dffda1885a8e1493b9c094bb60db1c0e50399cac08e60a08065a3e8c386c",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.prep.cues.PreparationStagingTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.prep.cues.PreparationStagingTest.xml",
+      "sha256": "6342541c795d8ffc9adef96f0f8066a420d97af2f5d03ac60e849532e968e003",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.prep.loops.LoopEditorTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.prep.loops.LoopEditorTest.xml",
+      "sha256": "d4e0265c220720ba976a695f509a92c6eb0ab1fe0f44c433c7c5bdc2fd7ac55c",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.remote.samplelib.AndroidSyncInteropQualificationTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.remote.samplelib.AndroidSyncInteropQualificationTest.xml",
+      "sha256": "ea1e7fb23d1b1fb9b0506fab943ce5847b12cfb123bd3651792fa7af13534734",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.remote.samplelib.MediaAuthTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.remote.samplelib.MediaAuthTest.xml",
+      "sha256": "db91df1ce43289add6b3b4bb4de0c348705df03572d12c42abccf566676e37c2",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest.xml",
+      "sha256": "d799a5f7a4a497f1132a37f98f92763f92126e2cb1b424376837e837db53432b",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.remote.samplelib.SampleLibClientTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.remote.samplelib.SampleLibClientTest.xml",
+      "sha256": "36a8ba7b200c5ecef8154d3a7dfd79a7a5af1350877dfc16dec73d591a424204",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.remote.samplelib.SampleLibHttpTransportPathTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.remote.samplelib.SampleLibHttpTransportPathTest.xml",
+      "sha256": "2261347a08baa7671fe589fbb05233530284b2880a84d40793dab707044b1d96",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.remote.samplelib.SampleLibLiveContractTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.remote.samplelib.SampleLibLiveContractTest.xml",
+      "sha256": "76dfac01111115a7775bd04f7c12d29767e4b6263c09b371951be454dfb94e48",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 21
+    },
+    {
+      "suite": "dev.androidjtools.remote.samplelib.SampleLibUrlTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.remote.samplelib.SampleLibUrlTest.xml",
+      "sha256": "c8c3293dd9d15c1b752ea3d51394b252cbded823264ac6a935bcb59b2e44df9c",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.remote.samplelib.SampleLibWireLiveQualificationTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.remote.samplelib.SampleLibWireLiveQualificationTest.xml",
+      "sha256": "ac7cc362da0e7c7d622b024816b688f2fb6f972855797200f19d5b8de1df202b",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3
+    },
+    {
+      "suite": "dev.androidjtools.sync.analysis.SampleLibAnalysisProviderTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.analysis.SampleLibAnalysisProviderTest.xml",
+      "sha256": "e6d28f3b6351bd9e7986787a40cc713a571c3b552deabcfd0b08e5afab9143f2",
+      "tests": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.analysis.StemSuggestionWireTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.analysis.StemSuggestionWireTest.xml",
+      "sha256": "ccb61f79b7ed61e49da4b6c49a8344f69a094adc4000ec2aeca6a9ffb319d586",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.conflict.ConflictResolverTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.conflict.ConflictResolverTest.xml",
+      "sha256": "d26c985999535a70625033ad9c27126aa77bfc140cd4b94843d832a7d2978801",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.journal.AnalysisSuggestionAcceptanceTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.journal.AnalysisSuggestionAcceptanceTest.xml",
+      "sha256": "c1e51c83c915b96093e9431d73ffd3287c7c9dd5c86323650d4faef15305e3b9",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.journal.JournalMutationStagerTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.journal.JournalMutationStagerTest.xml",
+      "sha256": "0212e45b7e4534578ed082d120e9dd8305b734048e33859ba8dfe7130c6d24e0",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.journal.MutationJournalTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.journal.MutationJournalTest.xml",
+      "sha256": "e6697a6462ff31e13d2bf43e9d9d1ae6f6202396a0a0524063079b4c8cfc286d",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.AnalysisSuggestionProjectionTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.AnalysisSuggestionProjectionTest.xml",
+      "sha256": "1ab39495aa1adabbfccd217c0b83ff8e077ed22f797bd2fc63827f3884aace6a",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.EditorAggregatesTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.EditorAggregatesTest.xml",
+      "sha256": "cec7006f92769527979f393ad1b45b34f5724fc77b76324ebb93d979bcc817f7",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.LibraryCacheTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.LibraryCacheTest.xml",
+      "sha256": "f80c79aee5037f5dd30c6a4a12c23a1eb6e128b6913574dda16911b1ca902a10",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.LibraryProjectionTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.LibraryProjectionTest.xml",
+      "sha256": "f989ca3e2812717ea293dbb6dae0899481f1630f52abed488b9e7eeac8ca12f3",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.PlaylistProjectionTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.PlaylistProjectionTest.xml",
+      "sha256": "deedd9aa8795a7418e96d09149fc32b133b308c6d85eb3f9d73e6b0911687527",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.SampleLibAnalysisProjectionStateTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.SampleLibAnalysisProjectionStateTest.xml",
+      "sha256": "acda231e45728616ea0144965c148c7729a1d7bb01b07965596389dab20d53ed",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.SampleLibDownloadProviderTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.SampleLibDownloadProviderTest.xml",
+      "sha256": "e9fd7e0f7f98b5e093d69f2480c706b7f95be25aab0437b96d4968572b7ddc21",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.SampleLibJournalProviderTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.SampleLibJournalProviderTest.xml",
+      "sha256": "ac6b83f2526e802cc00b712e696862cfbcafa5e5a996aed5889d6cc4965c30cf",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.SampleLibMediaResolverTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.SampleLibMediaResolverTest.xml",
+      "sha256": "5b708369f64eae22038eede19fb479da660eae6584208a55b92c566a9c8dfc07",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.SampleLibProfileStoreTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.SampleLibProfileStoreTest.xml",
+      "sha256": "6194c61ccd2fb61ab756515e48c12e8b1603b227688a6deee50353b143dcb443",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.SampleLibProvidersTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.SampleLibProvidersTest.xml",
+      "sha256": "ff38e056b4e078a0bef07717959bf2af6469739a9488e3b73734bf7c04ac3962",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.SampleLibRangeTransportTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.SampleLibRangeTransportTest.xml",
+      "sha256": "cdaa2aa93d16ad1877f6d70af5ecea18d4fcb59754b6ee83c50328923ce6b1d0",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.SampleLibServerEditProviderTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.SampleLibServerEditProviderTest.xml",
+      "sha256": "0de5e19e1134e525dd5eb836c3b6ea5f028bb3efead4c57ec2b2295c4440bf30",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.SampleLibSessionControllerTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.SampleLibSessionControllerTest.xml",
+      "sha256": "ff741022d32c755aa35543774acdf0846bbc9bacc56121effb456da2d32b2871",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.SampleLibSessionManagerAnalysisTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.SampleLibSessionManagerAnalysisTest.xml",
+      "sha256": "7b6d98adb4cf83f73098e2b9f85ab1c772cc5d2e04a55178021b22669057c025",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.SampleLibSessionManagerTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.SampleLibSessionManagerTest.xml",
+      "sha256": "09b055e3767215a007da59bd6d1c3a0bdd9f145374b117b9b0e9f81f574a1d43",
+      "tests": 35,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.SampleLibSyncEngineTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.SampleLibSyncEngineTest.xml",
+      "sha256": "2fa95176389138bfcf9af0a7f456c62e49d807bc44bce61fe4bea9e417fb9dd5",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.ServerAudioTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.ServerAudioTest.xml",
+      "sha256": "4a3af43c27f282e06e2b083cc005a5c3bb16b98307053dd30bba6b4bff7d8f05",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.ServerBoundStateTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.ServerBoundStateTest.xml",
+      "sha256": "0871ecf898ea1dba628d553ea6d071cf168745805adcb8d7f0592917ba2e2cc2",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.SqlCacheSchemaManagerTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.SqlCacheSchemaManagerTest.xml",
+      "sha256": "29633efcaa34e7ecc9025f68a16e5d8b57956f3c2efbe45253424c0c6483d30a",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.SuggestionDismissalsTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.SuggestionDismissalsTest.xml",
+      "sha256": "2b02285f01e09e53836b83f741ef295be00f570985114341e1e45a5e4d5bfb7f",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.sync.samplelib.UpgradePreservationTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.sync.samplelib.UpgradePreservationTest.xml",
+      "sha256": "a1b6d7cca581b88593b290c1aae8e0196bda14ad9ee0dcbb28ab0952c121109a",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.analysis.AnalysisActionsTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.analysis.AnalysisActionsTest.xml",
+      "sha256": "01c440c88ea55be2ee48c8621770936fcdb159ddd3cc4260d6a1d5a60cce0e45",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.analysis.AnalysisCoverageE2ETest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.analysis.AnalysisCoverageE2ETest.xml",
+      "sha256": "649643ee5cd43e563f123791a7d9bd6053b26b049335a9756cacc873a0951619",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.analysis.AnalysisPresentationTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.analysis.AnalysisPresentationTest.xml",
+      "sha256": "8496fcccb2453796262e79cce19b874ecfb6ca4aae327c7eef990d00222ea0ef",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.analysis.AnalysisSuggestionPresentationTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.analysis.AnalysisSuggestionPresentationTest.xml",
+      "sha256": "ab8525a6ec43ba199fca2e5120e1f3b9f8618b719609b1b5c706eee953838343",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.analysis.PreviewAvailabilityTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.analysis.PreviewAvailabilityTest.xml",
+      "sha256": "a54058d2573178645704aba7f80539aa474931406e37b2d543a3419480cdf5ab",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.collections.CollectionsLogicTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.collections.CollectionsLogicTest.xml",
+      "sha256": "0386745031e263d58e46906985235c69eaa1ac93fec1da7ddb7201253ac18dcf",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.library.LibraryLogicTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.library.LibraryLogicTest.xml",
+      "sha256": "9d51cd4211218fb7699add0780e28aa6912bae3ba374b01ef20886f075576f9f",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.metadata.MetadataLogicTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.metadata.MetadataLogicTest.xml",
+      "sha256": "a7b17a53e946c8408a58c8ff30b8c0c3a2c0574b9aa39e7dce65460731bfce3f",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.metadata.MetadataQuickActionTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.metadata.MetadataQuickActionTest.xml",
+      "sha256": "c5f721b128f6e7841f51b30f04a434ed5f80caf9c71840f3d37bd815aafab344",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.offline.OfflinePresentationTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.offline.OfflinePresentationTest.xml",
+      "sha256": "b92f00118c6b397b05b88d16a0eef7daadb0b9c7313188587b8098100a1b7612",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.player.PlayerStateMapperTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.player.PlayerStateMapperTest.xml",
+      "sha256": "27ff34dee2a346b5b8ce15dff2354925a5cea1d46d4dc756bd62ab9d25ccf451",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.playlist.PlaylistLogicTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.playlist.PlaylistLogicTest.xml",
+      "sha256": "2425ad6d6b48dec47cc387c805c6aea9e3056a4715077622cb158aa45b86ebe6",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.sync.ServerCapabilityRowsTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.sync.ServerCapabilityRowsTest.xml",
+      "sha256": "c3c1b5c1a6b5856484c44f96438b81741a36efc4d4393c20bbba03aefaa817b6",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.waveform.ServerEditPlannerTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.waveform.ServerEditPlannerTest.xml",
+      "sha256": "5636bca477f146261b3133f8a20243cca2d83827d817df779cc76fb62b16e26b",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.waveform.ServerEditPresentationTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.waveform.ServerEditPresentationTest.xml",
+      "sha256": "edf0ea9010a73c6a0f4ba0262f06d1c42d3f3233d7521635f37db14dd473191c",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.ui.waveform.WaveformModelTest",
+      "file": "app/build/test-results/testDebugUnitTest/TEST-dev.androidjtools.ui.waveform.WaveformModelTest.xml",
+      "sha256": "cb29dcbc267f851b5f3a3c8acc0c71f4efe154675890c24368f9f98a6090f4e7",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "instrumentation_class_count": 236
+}

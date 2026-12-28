@@ -1,0 +1,78 @@
+{
+  "debug": {
+    "status": "pass",
+    "path": "/home/user/.ws-bridge/worktrees/androidjtools-b744723a/app/build/outputs/apk/debug/app-debug.apk",
+    "bytes": 68590442,
+    "sha256": "f8ede287ba830c4e7c31ef95802d7e8875688c063c225aedb504103d9ca3fea0",
+    "package": "dev.androidjtools.debug",
+    "version_code": "7",
+    "version_name": "0.2.0-rc.3-debug",
+    "min_sdk": "28",
+    "target_sdk": "35",
+    "debuggable": "true",
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "native_libraries": [
+      "lib/arm64-v8a/libandroidjtools_live.so",
+      "lib/arm64-v8a/libdatastore_shared_counter.so",
+      "lib/armeabi-v7a/libandroidjtools_live.so",
+      "lib/armeabi-v7a/libdatastore_shared_counter.so",
+      "lib/x86/libandroidjtools_live.so",
+      "lib/x86/libdatastore_shared_counter.so",
+      "lib/x86_64/libandroidjtools_live.so",
+      "lib/x86_64/libdatastore_shared_counter.so"
+    ],
+    "launcher": "dev.androidjtools.shell.AndroidDjToolsActivity",
+    "zip_crc": "pass",
+    "zipalign": "pass",
+    "signature": {
+      "apk": "/home/user/.ws-bridge/worktrees/androidjtools-b744723a/app/build/outputs/apk/debug/app-debug.apk",
+      "debug": true,
+      "dn": "C=US, O=Android, CN=Android Debug",
+      "sha256": "8d6c5d74321df01d3affce39c14bf0bec213e2d8bb6b2859f6e15c98a309453e"
+    },
+    "official": false
+  },
+  "release": {
+    "status": "pass",
+    "path": "/home/user/.ws-bridge/worktrees/androidjtools-b744723a/app/build/outputs/apk/release/app-release.apk",
+    "bytes": 50965604,
+    "sha256": "b771abf46ad9bf7d3820660395b69dbdd23375af6abb754c33990ace02ddfc86",
+    "package": "dev.androidjtools",
+    "version_code": "7",
+    "version_name": "0.2.0-rc.3",
+    "min_sdk": "28",
+    "target_sdk": "35",
+    "debuggable": "false",
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "native_libraries": [
+      "lib/arm64-v8a/libandroidjtools_live.so",
+      "lib/arm64-v8a/libdatastore_shared_counter.so",
+      "lib/armeabi-v7a/libandroidjtools_live.so",
+      "lib/armeabi-v7a/libdatastore_shared_counter.so",
+      "lib/x86/libandroidjtools_live.so",
+      "lib/x86/libdatastore_shared_counter.so",
+      "lib/x86_64/libandroidjtools_live.so",
+      "lib/x86_64/libdatastore_shared_counter.so"
+    ],
+    "launcher": "dev.androidjtools.shell.AndroidDjToolsActivity",
+    "zip_crc": "pass",
+    "zipalign": "pass",
+    "signature": {
+      "apk": "/home/user/.ws-bridge/worktrees/androidjtools-b744723a/app/build/outputs/apk/release/app-release.apk",
+      "debug": true,
+      "dn": "C=US, O=Android, CN=Android Debug",
+      "sha256": "8d6c5d74321df01d3affce39c14bf0bec213e2d8bb6b2859f6e15c98a309453e"
+    },
+    "official": false
+  }
+}

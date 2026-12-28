@@ -1,0 +1,15 @@
+{
+  "app_version": "0.2.0-rc.3",
+  "client_protocol_versions": [
+    "1"
+  ],
+  "contract_protocol_versions": [
+    "1"
+  ],
+  "contract_version": "1",
+  "mutually_supported_protocol_versions": [
+    "1"
+  ],
+  "schema": "androidjtools.release-protocol-compatibility/v1",
+  "statement": "Sync protocol compatibility: contract v1; Android client supports v1 (highest mutually supported version; no silent downgrade)."
+}

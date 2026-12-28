@@ -1,0 +1,40 @@
+test_backup_enabled_is_a_problem (test_check_manifest_hardening.ManifestHardeningTest.test_backup_enabled_is_a_problem) ... ok
+test_cleartext_traffic_enabled_is_a_problem (test_check_manifest_hardening.ManifestHardeningTest.test_cleartext_traffic_enabled_is_a_problem) ... ok
+test_hardened_manifest_has_no_problems (test_check_manifest_hardening.ManifestHardeningTest.test_hardened_manifest_has_no_problems) ... ok
+test_manifest_without_application_is_a_problem (test_check_manifest_hardening.ManifestHardeningTest.test_manifest_without_application_is_a_problem) ... ok
+test_missing_allow_backup_defaults_to_enabled_and_is_a_problem (test_check_manifest_hardening.ManifestHardeningTest.test_missing_allow_backup_defaults_to_enabled_and_is_a_problem) ... ok
+test_missing_network_security_config_is_a_problem (test_check_manifest_hardening.ManifestHardeningTest.test_missing_network_security_config_is_a_problem) ... ok
+test_matches_contract_client_and_versioned_changelog (test_release_protocol_note.CompatibilityNoteTest.test_matches_contract_client_and_versioned_changelog) ... ok
+test_rejects_client_contract_mismatch (test_release_protocol_note.CompatibilityNoteTest.test_rejects_client_contract_mismatch) ... ok
+test_rejects_dynamic_client_declaration (test_release_protocol_note.CompatibilityNoteTest.test_rejects_dynamic_client_declaration) ... ok
+test_versioned_section_only (test_release_protocol_note.CompatibilityNoteTest.test_versioned_section_only) ... ok
+test_hash_mismatch_fails (test_verify_apk_reproducible.ApkReproducibilityTest.test_hash_mismatch_fails) ... ok
+test_matching_apks_pass (test_verify_apk_reproducible.ApkReproducibilityTest.test_matching_apks_pass) ... ok
+test_missing_variant_fails (test_verify_apk_reproducible.ApkReproducibilityTest.test_missing_variant_fails) ... ok
+test_non_member_bytes_are_detected (test_verify_apk_reproducible.ApkReproducibilityTest.test_non_member_bytes_are_detected) ... ok
+test_timestamp_mismatch_fails (test_verify_apk_reproducible.ApkReproducibilityTest.test_timestamp_mismatch_fails) ... ok
+test_a_branch_build_with_a_configured_pin_still_passes_when_debug_is_allowed (test_verify_release_signature.EvaluateTest.test_a_branch_build_with_a_configured_pin_still_passes_when_debug_is_allowed)
+Once ANDROID_RELEASE_CERT_SHA256 is set repository-wide, branch builds (debug-signed) must not trip on it. ... ok
+test_a_non_debug_certificate_is_still_pinned_when_debug_is_allowed (test_verify_release_signature.EvaluateTest.test_a_non_debug_certificate_is_still_pinned_when_debug_is_allowed) ... ok
+test_a_reported_signer_count_above_one_is_rejected (test_verify_release_signature.EvaluateTest.test_a_reported_signer_count_above_one_is_rejected) ... ok
+test_android_debug_certificate_is_rejected (test_verify_release_signature.EvaluateTest.test_android_debug_certificate_is_rejected) ... ok
+test_debug_certificate_allowed_only_when_explicit (test_verify_release_signature.EvaluateTest.test_debug_certificate_allowed_only_when_explicit) ... ok
+test_expected_fingerprint_accepts_colons_and_uppercase (test_verify_release_signature.EvaluateTest.test_expected_fingerprint_accepts_colons_and_uppercase) ... ok
+test_fingerprint_mismatch_fails (test_verify_release_signature.EvaluateTest.test_fingerprint_mismatch_fails) ... ok
+test_malformed_expected_fingerprint_rejected (test_verify_release_signature.EvaluateTest.test_malformed_expected_fingerprint_rejected) ... ok
+test_matching_release_certificate_passes (test_verify_release_signature.EvaluateTest.test_matching_release_certificate_passes) ... ok
+test_missing_expected_fingerprint_is_an_error_unless_debug_allowed (test_verify_release_signature.EvaluateTest.test_missing_expected_fingerprint_is_an_error_unless_debug_allowed) ... ok
+test_multiple_signers_rejected (test_verify_release_signature.EvaluateTest.test_multiple_signers_rejected) ... ok
+test_no_signer_error_shows_what_apksigner_printed (test_verify_release_signature.EvaluateTest.test_no_signer_error_shows_what_apksigner_printed) ... ok
+test_per_scheme_signer_blocks_are_one_signer (test_verify_release_signature.EvaluateTest.test_per_scheme_signer_blocks_are_one_signer) ... ok
+test_signer_labelled_with_an_sdk_range_is_still_one_signer (test_verify_release_signature.EvaluateTest.test_signer_labelled_with_an_sdk_range_is_still_one_signer) ... ok
+test_the_same_certificate_listed_for_v2_and_v3_is_still_one_signer (test_verify_release_signature.EvaluateTest.test_the_same_certificate_listed_for_v2_and_v3_is_still_one_signer) ... ok
+test_two_different_certificates_are_rejected (test_verify_release_signature.EvaluateTest.test_two_different_certificates_are_rejected) ... ok
+test_unparseable_output_rejected (test_verify_release_signature.EvaluateTest.test_unparseable_output_rejected) ... ok
+test_unverified_modern_scheme_rejected (test_verify_release_signature.EvaluateTest.test_unverified_modern_scheme_rejected) ... ok
+test_v3_only_is_accepted (test_verify_release_signature.EvaluateTest.test_v3_only_is_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.022s
+
+OK

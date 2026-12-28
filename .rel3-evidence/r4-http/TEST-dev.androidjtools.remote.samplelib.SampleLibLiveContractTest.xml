@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-14T14:45:22" hostname="archlinux" time="0.883">
+  <properties/>
+  <testcase name="useServerStateDropsTheLocalEditAndKeepsTheServersVersion" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.243"/>
+  <testcase name="forgettingTheServerLeavesNoAcceptanceOrSuggestionBehind" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.056"/>
+  <testcase name="acceptingATempoIsDeliveredAndTheLibraryChangesOnlyAfterThePullThenAnAliasCanBeChosen" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.071"/>
+  <testcase name="aKeyAndABeatGridAreAcceptedAndRepeatingAnAlreadyAppliedValueIsANoOp" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.067"/>
+  <testcase name="aSuggestionTheServerReplacedIsAConflictWithOnlyDismissAndTheReplacementAppearsAfterTheRefresh" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.042"/>
+  <testcase name="serverAudioIsAdvertisedProjectedAndDownloadsThroughTheRealMediaRoute" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.064"/>
+  <testcase name="pairingNegotiatesCapabilitiesAndPinsServerIdentity" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.015"/>
+  <testcase name="snapshotThenIncrementalPullReturnsCanonicalEntities" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.018"/>
+  <testcase name="serverPlaylistsArePulledAndProjectedReadOnlyInPositionOrder" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.016"/>
+  <testcase name="managerPairsSyncsAndProjectsTheRealLibraryThenForgets" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.026"/>
+  <testcase name="helloAdvertisesTheAnalysisKindsTheAcceptOperationAndSaysWhetherAnalysisCanBeRequested" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.009"/>
+  <testcase name="invalidCredentialIsReportedAsAuthRequired" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.005"/>
+  <testcase name="theAnalysisScopeCarriesSuggestionsInTheDocumentedShapeAndTheLibraryScopeDoesNot" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.017"/>
+  <testcase name="operationsTheServerDoesNotAdvertiseAreRefusedBeforeSending" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.008"/>
+  <testcase name="analysisCanOnlyBeRequestedAsAdvertisedAndCachedResultsStartNothing" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.032"/>
+  <testcase name="suggestionsAreCachedAndProjectedPerTrackAndTheLibraryItselfIsUntouched" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.023"/>
+  <testcase name="aStaleEditIsAConflictAndReapplyingTheDraftThenSucceeds" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.06"/>
+  <testcase name="aConflictedAcceptIsDismissedWhileTheOldSuggestionIsStillShownAndTheReplacementIsNotHidden" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.02"/>
+  <testcase name="editorMutationIsIdempotentRecoverableAndConflictSafe" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.028"/>
+  <testcase name="aQueuedCueEditIsDeliveredOnRefreshAndOnlyThenShowsInTheLibrary" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.03"/>
+  <testcase name="cueCandidatesBecomeCuesInOneEditorStateEditAndAreNotAddedTwice" classname="dev.androidjtools.remote.samplelib.SampleLibLiveContractTest" time="0.033"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

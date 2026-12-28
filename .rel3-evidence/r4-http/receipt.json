@@ -1,0 +1,57 @@
+{
+  "backend": "f718f31eb77e7012d074ed73b2b92a5389a62750",
+  "android": "232de20c9d7a7d23569dcc7061ac0bf1069b53c7",
+  "source": "/tmp/music-r4-delta-android.W2tkep/results",
+  "totals": {
+    "tests": 48,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "suite": "dev.androidjtools.remote.samplelib.AndroidSyncInteropQualificationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.remote.samplelib.SampleLibHttpTransportPathTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.remote.samplelib.SampleLibLiveContractTest",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.androidjtools.remote.samplelib.SampleLibWireLiveQualificationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "sha256": {
+    "TEST-dev.androidjtools.remote.samplelib.AndroidSyncInteropQualificationTest.xml": "140d1023d1ea35e30fef56e164d23a7bb29a3c0c5dbe690b8d663c77df77806b",
+    "TEST-dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest.xml": "d9a2d90c0cfa331712cc260d7dd9b9dbfa977411d80fb1301899095335df24e3",
+    "TEST-dev.androidjtools.remote.samplelib.SampleLibHttpTransportPathTest.xml": "a5dcffd9401099aaafaaa8bde3cda3ca2e8626d2462a811f10474b304d31bea9",
+    "TEST-dev.androidjtools.remote.samplelib.SampleLibLiveContractTest.xml": "7bc8cf60b610d4180538afca18d24a90be8d4cf0f90558d899e8d2826e588043",
+    "TEST-dev.androidjtools.remote.samplelib.SampleLibWireLiveQualificationTest.xml": "f8d25f0fc739088d236633a4a052fa6c3793a46bb351126fb427a2ea3b0c21e3",
+    "backend-revision.txt": "5a44d90b1f228812ee40a30bf63704776ae3e9a1a82a4edd3b38b70c806875f4",
+    "gradle.log": "1a69f4f60dc8f16d7e658ef61065d4d4d39153424ee9fc3b574b5f279a46318f"
+  }
+}

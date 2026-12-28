@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.androidjtools.remote.samplelib.AndroidSyncInteropQualificationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-14T14:45:21" hostname="archlinux" time="0.286">
+  <properties/>
+  <testcase name="fastApiNested426RetainsNegotiatedVersions" classname="dev.androidjtools.remote.samplelib.AndroidSyncInteropQualificationTest" time="0.26"/>
+  <testcase name="anExpiredCursorIsTypedAndReportsAuthorityGeneration" classname="dev.androidjtools.remote.samplelib.AndroidSyncInteropQualificationTest" time="0.004"/>
+  <testcase name="unsupportedProtocol426DoesNotBecomeJsonParseFailure" classname="dev.androidjtools.remote.samplelib.AndroidSyncInteropQualificationTest" time="0.006"/>
+  <testcase name="missingPairingCodeIsRejectedEvenWithNonJsonBody" classname="dev.androidjtools.remote.samplelib.AndroidSyncInteropQualificationTest" time="0.005"/>
+  <testcase name="scopeForbiddenRetainsItsDistinctMeaning" classname="dev.androidjtools.remote.samplelib.AndroidSyncInteropQualificationTest" time="0.002"/>
+  <testcase name="proxyHtml401StillMeansAuthenticationRequired" classname="dev.androidjtools.remote.samplelib.AndroidSyncInteropQualificationTest" time="0.005"/>
+  <testcase name="aSuccessfulMalformedResponseIsNeverAccepted" classname="dev.androidjtools.remote.samplelib.AndroidSyncInteropQualificationTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

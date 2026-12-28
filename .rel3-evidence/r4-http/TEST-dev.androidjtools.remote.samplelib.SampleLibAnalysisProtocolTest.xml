@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-14T14:45:22" hostname="archlinux" time="0.085">
+  <properties/>
+  <testcase name="theClientNeverSendsARequestTheServerDidNotOffer" classname="dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest" time="0.04"/>
+  <testcase name="anUnavailableAnswerCarriesTheServersMessage" classname="dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest" time="0.007"/>
+  <testcase name="anUnknownAssetIsATypedFailure" classname="dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest" time="0.004"/>
+  <testcase name="helloReadsTheAdvertisedAnalysisKindsAndTheRequestMode" classname="dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest" time="0.007"/>
+  <testcase name="anOlderServerWithoutTheKeyOffersNoRequestAndNothingFails" classname="dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest" time="0.004"/>
+  <testcase name="anUnknownStatusWordIsKeptAsUnknownNotFatal" classname="dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest" time="0.004"/>
+  <testcase name="theAnalysisScopeIsSentNextToLibraryWhenTheCallerAsksForIt" classname="dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest" time="0.005"/>
+  <testcase name="requestPostsTheAssetKindsAndForceToTheRequestRouteWithTheBearer" classname="dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest" time="0.003"/>
+  <testcase name="aMissingWriteScopeIsAuthRequiredAndARejectedCredentialToo" classname="dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest" time="0.003"/>
+  <testcase name="anOfferedRequestGoesThrough" classname="dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest" time="0.002"/>
+  <testcase name="theAcceptOperationHasTheServersWireNameAndEntityType" classname="dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest" time="0.0"/>
+  <testcase name="unavailableAndUnknownRequestModesAreNeverOffered" classname="dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest" time="0.004"/>
+  <testcase name="omittedKindsMeanTheServersDefaultAndAreNotSent" classname="dev.androidjtools.remote.samplelib.SampleLibAnalysisProtocolTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
