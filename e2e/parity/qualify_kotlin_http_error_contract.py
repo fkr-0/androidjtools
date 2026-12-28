@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path("/home/user/code/sample-lab/third_party/sample-lib")
+ROOT = Path(os.environ.get("SAMPLE_LIB_ROOT", "/home/user/code/sample-lab/third_party/sample-lib")).resolve()
 
 
 def main():
