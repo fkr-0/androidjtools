@@ -55,6 +55,7 @@ capability_negotiation:
     - tag.ensure_attach
     - tag.detach
     - analysis.suggestion.accept
+    - analysis_suggestion.accept
   playlists: canonical_v1
   analysis: [suggestions.read]
   media: [resource_uri, content_hash, range]
@@ -100,6 +101,19 @@ mutation:
   batch_rule: serial_request_order_one_receipt_per_mutation_no_implied_cross_entity_atomicity
   operation_merge_safe_fields:
     asset.metadata.patch: [title, artist, album, genre, year, rating, key, bpm, energy, tags, comments, mixInNote, mixOutNote, preparationNote]
+  suggestion_accept:
+    operation: analysis_suggestion.accept
+    entity_type: analysis_suggestion
+    entity_id: pulled_suggestion_id
+    base_revision: required_pulled_suggestion_revision
+    payload_required: [target_interval_id]
+    payload_optional: [bpm]
+    capabilities: server_must_explicitly_advertise_analysis_suggestion.accept_before_client_can_push
+    stale_revision: authoritative_conflict_receipt_not_automatic_rebase
+    separate_reserved_operation: analysis.suggestion.accept
+    reserved_operation_entity_types: [asset, interval]
+    aliasing_or_implicit_fallback: forbidden
+    current_vendor_advertises_reserved_operation: false
 
 receipt:
   authoritative: true
@@ -114,7 +128,12 @@ receipt:
 conflict:
   revision_fields: [base_revision, authoritative_revision]
   revision_type: opaque_string_or_null
-  merge_classes: [safe_fieldwise, editor_aggregate, ordered_collection, delete_vs_edit, identity_conflict, incompatible_schema]
+  merge_classes: [safe_fieldwise, editor_aggregate, ordered_collection, delete_vs_edit, identity_conflict, incompatible_schema, analysis_suggestion]
+  analysis_suggestion_conflict:
+    revision_authority: pulled_suggestion_revision
+    code: suggestion_changed
+    optional_receipt_fields: [entity_revision, canonical]
+    replay_or_auto_rebase: forbidden
   safe_fieldwise_authority_field: merge_safe_fields
   safe_fieldwise_rule: local_and_remote_changed_fields_must_be_disjoint_and_each_present_in_operation_declared_merge_safe_fields
   timestamp_last_write_wins: forbidden
