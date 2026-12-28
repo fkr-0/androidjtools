@@ -228,7 +228,7 @@ class AuthenticatedSampleLibFake:
         result = self.sync.hello(request)
         caps = result["capabilities"]
         caps["pull"] = [family for family in caps["pull"] if family != "analysis_suggestion"]
-        caps["mutations"] = [op for op in caps["mutations"] if op != "analysis.suggestion.accept"]
+        caps["mutations"] = [op for op in caps["mutations"] if op not in ("analysis.suggestion.accept", ACCEPT_OPERATION)]
         if self.analysis_enabled:
             caps["analysis"] = list(ANALYSIS_KINDS)
             caps["analysis_request"] = self.analysis_request_mode
