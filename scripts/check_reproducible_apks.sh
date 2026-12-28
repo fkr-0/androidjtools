@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Rebuild each variant twice from the same checkout, with unchanged signing inputs.
+# Build twice from the same checkout with unchanged signing inputs and compare the release APK.
+# The debug APK is assembled only because later CI steps upload it after this clean build.
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$repo"
@@ -16,7 +17,6 @@ for pass in first second; do
   check_revision
   ./gradlew --no-daemon :app:clean :app:assembleDebug :app:assembleRelease "-PrequireReleaseSigning=${REQUIRE_RELEASE_SIGNING:-false}"
   mkdir -p "$tmp/$pass"
-  cp app/build/outputs/apk/debug/app-debug.apk "$tmp/$pass/"
   cp app/build/outputs/apk/release/app-release.apk "$tmp/$pass/"
   check_revision
 done

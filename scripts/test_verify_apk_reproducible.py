@@ -22,10 +22,10 @@ class ApkReproducibilityTest(unittest.TestCase):
             archive.writestr(zipfile.ZipInfo("AndroidManifest.xml", date_time=dt), data)
 
     def test_matching_apks_pass(self):
-        self.assertEqual(len(apks.verify(self.a, self.b)["variants"]), 2)
+        self.assertEqual(len(apks.verify(self.a, self.b)["variants"]), 1)
 
     def test_hash_mismatch_fails(self):
-        self.write_apk(self.b / "app-debug.apk", b"changed")
+        self.write_apk(self.b / "app-release.apk", b"changed")
         with self.assertRaisesRegex(ValueError, "SHA-256 differs"):
             apks.verify(self.a, self.b)
 

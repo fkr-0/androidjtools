@@ -4,6 +4,8 @@ All notable changes to Android DJ Tools are documented here.
 
 ## Unreleased
 
+- Limit the clean double-build reproducibility gate to the release APK. Debug APKs still differ between clean builds (D8 synthetic-lambda metadata) and are not distributed.
+
 ## 0.2.0-rc.3 - 2026-12-16
 
 Sync protocol compatibility: contract v1; Android client supports v1 (highest mutually supported version; no silent downgrade).

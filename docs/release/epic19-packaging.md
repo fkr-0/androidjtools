@@ -3,7 +3,7 @@
 ## Reproducibility
 
 Run bash scripts/check_reproducible_apks.sh from the checkout. Clean Gradle outputs
-are assembled twice for debug/release; the verifier compares complete APK SHA-256
+are assembled twice; the verifier compares the complete **release** APK SHA-256
 and ZIP entry order, timestamps and metadata. CI blocks on any difference and emits
 app/build/reports/reproducible-apks.json. Gradle archive tasks normalize ordering
 and timestamps, but Android Gradle Plugin owns final APK packaging.
@@ -35,9 +35,10 @@ each tested but did not resolve the five changed DEX members (classes6/7/8/13/15
 One-core debug SHA-256 comparison remained unequal:
 c8658895d85bd570fe8b9d93bf99a7dccd0de0de18fba772d6b5a56eab3fc15f vs
 80f4ee21c6097dfb5cb07975bca75083c06304e40822d73b620baebdd3f442ea.
-Until the D8/R8 toolchain is qualified or repaired, US-190 as a whole and the
-strict debug+release CI gate are **not green**. Do not weaken byte verification
-or declare both variants reproducible. A concurrent source HEAD change
+**Decision (2026-12-28):** the owner limited the CI gate to the release APK, the
+only variant that is distributed. The release comparison stays byte-for-byte.
+Debug APKs are not reproducible and are no longer compared, so do not declare
+both variants reproducible. A concurrent source HEAD change
 was separately observed and is now rejected by the checker before comparison.
 
 ## Upgrades

@@ -6,7 +6,7 @@ import json
 import zipfile
 from pathlib import Path
 
-NAMES = ("app-debug.apk", "app-release.apk")
+NAMES = ("app-release.apk",)
 
 
 def manifest(path):
